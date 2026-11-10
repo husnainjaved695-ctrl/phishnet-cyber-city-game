@@ -1,23 +1,89 @@
-export default function HUD({ lives, xp, streak }) {
-  const xpPct = Math.min(100, xp % 200)  // 200 XP per level
+// High-Tech Cyber Detective HUD
+// Sleek glassmorphism status bar with shields, XP progression, streak, and CyberDeck trigger
+
+import { audio } from '../game/audio.js'
+
+export default function HUD({
+  lives = 3,
+  xp = 0,
+  streak = 0,
+  onOpenDeck,
+  onToggleMute,
+  isMuted = false
+}) {
+  const xpPct = Math.min(100, (xp % 200) / 2)
   const level = Math.floor(xp / 200) + 1
 
   return (
-    <div className="hud">
-      <div className="hearts">
-        {Array.from({ length: 3 }, (_, i) => (
-          <span key={i} className={`heart ${i >= lives ? 'lost' : ''}`}>❤</span>
-        ))}
-      </div>
-      <div className="hud-xp-section">
-        <div className="hud-xp-label">XP {xp} · LVL {level}</div>
-        <div className="xp-bar-wrap">
-          <div className="xp-bar" style={{ width: `${xpPct / 2}%` }} />
+    <header className="cyber-hud-bar">
+      {/* Left: Agent Profile & Shields */}
+      <div className="hud-left-group">
+        <div className="hud-agent-tag">
+          <span className="agent-rank-dot" />
+          <span className="agent-callsign">AGENT TYLER</span>
+          <span className="agent-badge-id">CCDU #7741</span>
+        </div>
+
+        <div className="hud-shields-cluster">
+          <span className="shield-label">SHIELDS:</span>
+          <div className="shield-cells">
+            {Array.from({ length: 3 }, (_, i) => (
+              <div
+                key={i}
+                className={`shield-cell ${i < lives ? 'active' : 'depleted'}`}
+                title={i < lives ? 'Shield Active' : 'Shield Depleted'}
+              >
+                🛡️
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-      <div className="streak-badge">
-        {streak >= 3 ? `🔥 x${streak}` : streak > 0 ? `⚡ x${streak}` : ''}
+
+      {/* Center: XP Progression & Level */}
+      <div className="hud-center-group">
+        <div className="hud-level-badge">LVL {level}</div>
+        <div className="hud-xp-meter-wrap">
+          <div className="hud-xp-labels">
+            <span className="xp-current">{xp} XP</span>
+            <span className="xp-target">{(level) * 200} XP NEXT</span>
+          </div>
+          <div className="hud-xp-track">
+            <div className="hud-xp-fill" style={{ width: `${xpPct}%` }} />
+          </div>
+        </div>
+
+        {/* Streak Counter */}
+        {streak > 0 && (
+          <div className={`hud-streak-pill ${streak >= 3 ? 'on-fire' : ''}`}>
+            {streak >= 3 ? `🔥 x${streak} STREAK` : `⚡ x${streak}`}
+          </div>
+        )}
       </div>
-    </div>
+
+      {/* Right: Quick Action Controls */}
+      <div className="hud-right-group">
+        <button
+          className="hud-quick-btn deck-btn"
+          onClick={() => {
+            audio.click()
+            if (onOpenDeck) onOpenDeck()
+          }}
+          title="Open CyberDeck (Smartphone)"
+        >
+          📱 <span className="btn-label-text">CYBERDECK</span>
+        </button>
+
+        <button
+          className="hud-quick-btn audio-btn"
+          onClick={() => {
+            if (onToggleMute) onToggleMute()
+          }}
+          title={isMuted ? 'Unmute Audio' : 'Mute Audio'}
+        >
+          {isMuted ? '🔇' : '🔊'}
+        </button>
+      </div>
+    </header>
   )
 }

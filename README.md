@@ -1,87 +1,86 @@
-# PHISHNET: Cyber City Protocol
+# PHISHNET: Cyber City Protocol // FYP Edition
 
-A phishing-detection training game built as a real React + Phaser 3 project — animated
-pixel-art characters, a synthesized sound engine, particle effects, camera shake, and a
-4-chapter story campaign. No external art or audio assets; everything is generated at
-runtime so the project is 100% offline-runnable.
+A visual novel cyber crime investigation game inspired by modern 2D graphic point-and-click adventure games (like *Summertime Saga*), tailored 100% for a clean, academic, PG-rated cybersecurity education Final Year Project (FYP).
 
-## Run it
+Built with **React 18**, **Vite**, and procedural SVG/Vector graphics — running completely offline without external image or audio files.
 
-```bash
-npm install
-npm run dev
-```
+---
 
-Then open the local URL Vite prints (usually `http://localhost:5173`). Click anywhere
-once to unlock audio (required by browser autoplay rules).
+## 🌟 Key Features & Systems
 
-To build a production bundle:
+### 1. Visual Novel & Point-and-Click Presentation
+- **Illustrated Vector Character Busts**:
+  - **ECHO**: Holographic AI companion with dynamic emotional reaction states (`neutral`, `analyzing`, `alert`, `proud`, `victory`).
+  - **Director Kovacs**: Veteran CCDU Chief with cybernetic optic implant and trench coat.
+  - **Agent Tyler**: Player character with tactical CCDU badge and cyber earpiece.
+  - **PHANTOM**: Syndicate mastermind with digital glitch mask and hooded cowl.
+  - **Victim & Witness Sprites**: Marcus Reed (CFO), Dr. Cheryl Lin (Hospital Admin), Kiran Patel (University Dev).
+- **Summertime Saga Style Dialogue Interface**:
+  - Thematic character nameplate with role designation and custom accent glow.
+  - Typewriter animation with skip controls.
+  - Dual-speaker character stage supporting multi-character conversations.
+- **Illustrated Scenic Environments**:
+  - CCDU Operations Command Hub (panoramic neon skyline, 3D holographic city grid, live threat telemetry).
+  - Cyber City District Map with river, glowing highways, and sector borders.
+  - Digital Forensics Investigation Lab with server racks and packet sniffers.
+  - Sector-specific locations (Corporate Tower, University Campus, Hospital Core).
 
-```bash
-npm run build
-npm run preview
-```
+### 2. Interactive In-Game "CyberDeck" Smartphone
+- Accessible at any time via the top HUD or by pressing `P` / `D` on your keyboard.
+- **Interactive Apps**:
+  - 💬 **CCDU Comms**: Direct chat threads with ECHO, Director Kovacs, and Informant "Zero-Day".
+  - 📧 **Active Cases**: Jump directly into intercepted cases.
+  - 🔬 **Forensics Toolkit**: Real-time URL reputation scanner and domain verification tester.
+  - 📚 **Cyberpedia**: In-game cybersecurity threat encyclopedia detailing forensic tells for all attack vectors.
+  - 🗺️ **District Radar**: Sector fast travel.
+  - 🎖️ **Dossier & Badges**: Agent credentials, XP level, and unlocked commendation badges.
 
-## Tech stack
+### 3. Interactive Point-and-Click District Map
+- Six interactive sector pins across the Cyber City metropolitan map.
+- Live radar pings on active breach sectors.
+- Detailed hover tooltips showing threat level (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`), intel briefs, and direct deployment buttons.
 
-- **React 18** — game state machine, HUD, dialogue, email/case UI (the "chrome")
-- **Phaser 3** — the animated world: Agent character, ECHO companion, villain, map,
-  particles, camera shake, procedurally-generated pixel art (no image files)
-- **Vite** — dev server / bundler
-- **Web Audio API** — every sound effect is synthesized in `src/game/audio.js`, no `.mp3`/`.wav` files
+### 4. Interactive Forensic Investigation Toolkit (On Every Case)
+Instead of static text, players have real investigative tools:
+- ✉️ **Intercepted Message**: Inspect email subject, sender, and embedded links.
+- 🔍 **Cryptographic Headers**: Inspect raw RFC 5322 telemetry — SPF (`PASS` vs `FAIL`), DKIM cryptographic signatures, DMARC policy alignment, Origin IP, and Return-Path.
+- 🔗 **URL Sandbox**: Detonates hyperlinked anchor text to reveal true underlying target URLs and redirect chains.
+- 🧪 **Sandbox X-Ray**: Automated VM detonation of attachments (`.zip`, `.docm`, `.png`, `.pdf`) showing heuristic scan results.
 
-React and Phaser talk to each other through a tiny event bus
-(`src/game/eventBus.js`) instead of being tangled together — React owns game
-*state*, Phaser owns the *stage*.
+---
 
-## Project structure
+## 🛡️ 6 Modern Cyber Attack Vectors (Curriculum)
 
-```
-src/
-  game/
-    eventBus.js       tiny pub/sub between React and Phaser
-    audio.js           synthesized sound engine (Web Audio API)
-    textures.js         procedural pixel-art generation (Agent, Echo, villain, tiles)
-    config.js            Phaser game config
-    scenes/
-      BootScene.js        generates textures, shows a short boot bar
-      WorldScene.js         the persistent world: background, characters, map, FX
-  components/
-    PhaserGame.jsx       mounts/unmounts the Phaser canvas
-    DialogueBox.jsx        typewriter-effect story/briefing text
-    EmailCard.jsx            the case file / email UI + verdict feedback
-    HUD.jsx                    hearts, XP bar, streak counter
-    ToastLayer.jsx               achievement toasts
-  data/
-    story.js        opening cinematic beats
-    chapters.js       4 chapters, 20 emails, each with red-flag breakdowns
-    achievements.js     badge definitions
-  App.jsx      the game's state machine / screen router
-  App.css        cyber-noir visual theme
-```
+1. **Chapter 1: ROOKIE INBOX** — *Mass Phishing & Urgency Traps*
+   - Advance fee lottery fraud, account suspension intimidation, delivery fee harvesting.
+2. **Chapter 2: THE IMPERSONATORS** — *Typosquatting & Brand Cloning*
+   - Mismatched domain letters (e.g. `microsft.com`), ZIP archive malware droppers, external IT helpdesks.
+3. **Chapter 3: SPEAR & WHALE** — *Targeted Infiltration & BEC*
+   - Business Email Compromise, CEO gift card fraud, weaponized Word document macros (`.docm`).
+4. **Chapter 4: QUISHING & SMISHING (New Attack Vector)** — *Mobile Threats & QR Traps*
+   - QR code phishing bypassing text filters, SMS banking alerts, MFA push fatigue / bombing.
+5. **Chapter 5: SUPPLY CHAIN & INVOICE HIJACK (New Attack Vector)** — *Vendor Compromise*
+   - IBAN bank wire swap on legitimate vendor threads, illicit cloud OAuth consent grants, poisoned NPM packages.
+6. **Chapter 6: THE FINAL BAIT: GHOST PROTOCOL (New Attack Vector)** — *AiTM & Synthetic Impersonation*
+   - Adversary-in-the-Middle (AiTM) reverse proxies stealing session tokens, AI voice clone memos, PHANTOM impersonating ECHO.
 
-## Game design
+---
 
-**Setting:** Cyber City, 2041. **Villain:** The Shoal, a phishing syndicate.
-**Player:** a rookie CCDU Field Agent. **Companion:** ECHO, an AI hologram that
-narrates and reacts to your calls.
+## 🚀 How to Run
 
-**Loop:** read an email → decide SAFE or PHISHING → get an instant animated
-reaction (Agent bounces + green burst on correct, screen-shakes + red flash on
-wrong) → read ECHO's red-flag breakdown → next email. Three lives per case,
-streaks build toward the "Sharp Eye" badge, chapters unlock a case map.
+1. Open your terminal in the project directory:
+   ```bash
+   npm run dev
+   ```
+2. Open the URL Vite outputs in your browser:
+   ```
+   http://localhost:5173
+   ```
+3. Click anywhere to unlock audio, and begin your investigation!
 
-**Chapters (difficulty ramps up):**
-1. **Rookie Inbox** — obvious scams (lottery, fake suspensions)
-2. **The Impersonators** — typosquatted brand domains, fake IT
-3. **Spear & Whale** — targeted CEO-fraud / gift-card scams
-4. **The Final Bait** — boss level; correct sender name but a spoofed link, and
-   a final twist where The Shoal impersonates ECHO itself
+---
 
-## Extending it
-
-- Add more chapters/emails in `src/data/chapters.js` — no code changes needed.
-- Add more achievements in `src/data/achievements.js`, grant them in `App.jsx`.
-- Want real spritesheets instead of procedural art? Swap `textures.js` for a
-  `this.load.spritesheet(...)` call in `BootScene.preload()` and reference the
-  same texture keys (`agent_body`, `echo_core`, `villain_glitch`) in `WorldScene.js`.
+## ⌨️ Controls & Shortcuts
+- `Left Click`: Advance dialogue, select forensic tools, make case verdicts.
+- `P` or `D`: Toggle the **CyberDeck** smartphone interface.
+- `M`: Toggle audio mute in the HUD.

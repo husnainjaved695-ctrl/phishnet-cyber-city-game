@@ -1,35 +1,60 @@
-// Cinematic story panels — 5-panel intro sequence
-// Each panel is rendered as a typewriter dialogue box over the game world
+// Cinematic story panels for the opening visual novel sequence
+// Featuring Director Kovacs, PHANTOM, and ECHO
 
 export const STORY_PANELS = [
   {
-    eyebrow: '⚠ INTERCEPTED TRANSMISSION — 03:14 UTC',
-    text: `CCTV LOG: Mega-Corp CFO opened an email. Subject line: "Invoice Due". One click. Within 4 seconds, $4.2 million was wired to ghost accounts in three countries. The city's East Grid flickered. Six hospitals lost power for 11 minutes.\n\nThis is how The Shoal operates. Not with guns. With words.`,
-    sound: 'incomingTransmission',
-    speaker: 'CCDU ARCHIVE'
+    speaker: 'director',
+    speakerName: 'DIRECTOR KOVACS',
+    speakerRole: 'CCDU Chief of Operations',
+    expression: 'serious',
+    leftChar: 'director',
+    rightChar: null,
+    eyebrow: '⚠ EMERGENCY BRIEFING — 03:14 UTC',
+    text: `CCTV LOG: Mega-Corp CFO opened an email. Subject line: "Invoice Due". One click. Within 4 seconds, $4.2 million was wired to ghost accounts in three countries. The city's East Grid flickered. Six hospitals lost power for 11 minutes.\n\nThis is how The Shoal operates. Not with guns. With deceptive words.`,
+    sound: 'incomingTransmission'
   },
   {
-    eyebrow: '🎭 THE SHOAL — THREAT PROFILE',
-    text: `CCDU Intel designates them THREAT-APEX. A decentralized syndicate of social engineers led by one operator: codenamed PHANTOM.\n\nPHANTOM runs a platform called DEEP HOOK — a phishing factory that generates 10,000 deception emails per hour. Custom. Believable. Lethal.\n\nCurrent active campaigns: 37 cities. Including ours.`,
-    sound: 'villainReveal',
-    speaker: 'CCDU INTELLIGENCE'
+    speaker: 'phantom',
+    speakerName: 'PHANTOM',
+    speakerRole: 'Architect of The Shoal',
+    expression: 'smug',
+    leftChar: null,
+    rightChar: 'phantom',
+    eyebrow: '🎭 THE SHOAL — THREAT-APEX BROADCAST',
+    text: `CCDU Intel designates them THREAT-APEX. A decentralized syndicate of social engineers led by one operator: codenamed PHANTOM.\n\nPHANTOM runs a platform called DEEP HOOK — an automated social engineering factory that generates 10,000 deception lures per hour. Brand impersonation, QR traps, supply chain fraud. Custom. Believable. Lethal.\n\nCurrent active campaigns: 37 cities. Including ours.`,
+    sound: 'villainReveal'
   },
   {
-    eyebrow: '📡 DIRECTOR KOVACS — SECURE CHANNEL',
-    text: `"Listen up, Rookie. Our AI filters are failing because they can't learn fast enough. PHANTOM upgrades DEEP HOOK every 72 hours. We need human judgment in the loop.\n\n"That's where you come in. You read their emails. You call it — SAFE or PHISHING. Every correct call trains our city-wide defense grid. One bad call costs a citizen everything.\n\n"No pressure. The city's watching."`,
-    sound: 'briefing',
-    speaker: 'DIRECTOR KOVACS'
+    speaker: 'director',
+    speakerName: 'DIRECTOR KOVACS',
+    speakerRole: 'CCDU Chief of Operations',
+    expression: 'speaking',
+    leftChar: 'director',
+    rightChar: 'agent',
+    eyebrow: '📡 DIRECTOR KOVACS — DIRECT ORDERS',
+    text: `"Listen up, Agent Tyler. Automated AI filters are failing across the municipal grid because attackers rotate techniques faster than heuristic models adapt. We need human forensic deduction in the loop.\n\n"You examine the intercepts. You call it — SAFE or PHISHING. Every correct verdict reinforces our city-wide defense perimeter. One slip lets them into civilian infrastructure.\n\n"No pressure. The whole city is relying on your eye."`,
+    sound: 'briefing'
   },
   {
-    eyebrow: '🔵 ECHO — AI FIELD PARTNER — ONLINE',
-    text: `"Hello, Rook. I'm ECHO. I've processed 12.4 million phishing attempts across 61 countries. I see their patterns in milliseconds — but I can't act without you. Regulations.\n\n"Every phishing email has fingerprints: a wrong domain, a fake deadline, a request that breaks protocol. I'll flag what I see. You make the call.\n\n"One rule: trust evidence. Not panic. Ready when you are."`,
-    sound: 'echoOnline',
-    speaker: 'ECHO // ONLINE'
+    speaker: 'echo',
+    speakerName: 'ECHO',
+    speakerRole: 'CCDU AI Field Partner',
+    expression: 'proud',
+    leftChar: 'agent',
+    rightChar: 'echo',
+    eyebrow: '🔵 ECHO // TELEMETRY LINK ESTABLISHED',
+    text: `"Hello, Agent! I'm ECHO. I've processed 12.4 million phishing attempts across 61 countries. I analyze cryptographic headers and domain certificates in milliseconds — but regulation requires human sign-off before quarantining.\n\n"Every attack vector has tells: spoofed SPF headers, lookalike domains, weaponized macros, and malicious QR codes. I'll highlight what I detect. You make the final call.\n\n"Rule number one: Trust verified evidence, never panic. Ready when you are!"`,
+    sound: 'echoOnline'
   },
   {
-    eyebrow: '🌍 THREAT BOARD — ACTIVE BREACHES',
-    text: `PHANTOM just pushed a new DEEP HOOK campaign. Cities lighting up: London — 847 active lures. Lagos — 1,203 compromised inboxes. Jakarta — power grid targeting in progress. São Paulo — municipal bank under attack.\n\nCyber City is next on the list.\n\nYour mission starts NOW, Agent. The clock is running. Intercept PHANTOM's emails before they reach civilian inboxes. This city does not fall on your watch.`,
-    sound: 'alarmPulse',
-    speaker: 'ECHO // THREAT BOARD'
+    speaker: 'echo',
+    speakerName: 'ECHO',
+    speakerRole: 'CCDU AI Field Partner',
+    expression: 'alert',
+    leftChar: 'agent',
+    rightChar: 'echo',
+    eyebrow: '🌍 THREAT RADAR — IMMINENT STRIKE',
+    text: `PHANTOM just initiated DEEP HOOK campaign waves against six key sectors in Cyber City: Civilian Inboxes, Tech University, Corporate Towers, City Memorial Hospital, and the Dark Web Corridor.\n\nYour mission starts NOW, Agent Tyler. Deploy to Sector 1 and neutralize their lures before civilians click. Let's show The Shoal this city will not fall!`,
+    sound: 'alarmPulse'
   }
 ]
