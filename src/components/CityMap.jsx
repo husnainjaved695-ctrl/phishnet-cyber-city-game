@@ -1,5 +1,5 @@
-// Summertime Saga style Town / City Map with Interactive District Pins
-// Allows clicking on Cyber City districts to view briefing and deploy to cases
+// CYBEROFFICE: Interactive District & Facility Radar Map
+// Summertime Saga town map presentation showing office and facility sectors
 
 import { useState } from 'react'
 import { CHAPTERS } from '../data/chapters.js'
@@ -13,23 +13,23 @@ export default function CityMap({
 }) {
   const [hoveredPin, setHoveredPin] = useState(null)
 
-  // Pixel coordinates [x%, y%] corresponding to SceneBackground city_map
+  // Pin coordinates across the visual facility map
   const PIN_COORDINATES = [
-    { x: 26, y: 62 }, // Sector 1: Civilian Core
-    { x: 38, y: 32 }, // Sector 2: Tech University
-    { x: 62, y: 26 }, // Sector 3: Corporate Financial Towers
-    { x: 70, y: 65 }, // Sector 4: City Central Hospital
-    { x: 48, y: 72 }, // Sector 5: Dark Web Corridor
-    { x: 86, y: 34 }  // Sector 6: CCDU Command Citadel
+    { x: 26, y: 62 }, // Sector 1: Workstation Inboxes
+    { x: 38, y: 32 }, // Sector 2: Corporate Call Center
+    { x: 62, y: 26 }, // Sector 3: Breakroom & Parking Lot
+    { x: 70, y: 65 }, // Sector 4: Executive Suite & Finance
+    { x: 48, y: 72 }, // Sector 5: Access Turnstiles & Secure Doors
+    { x: 86, y: 34 }  // Sector 6: Central Servers & Supply Chain
   ]
 
   return (
     <div className="city-map-interactive-view">
-      {/* City Map Header Bar */}
+      {/* Map Header Bar */}
       <div className="map-hud-bar">
         <div className="map-hud-left">
-          <div className="map-eyebrow">◈ CYBER CITY TACTICAL SURVEILLANCE RADAR ◈</div>
-          <h1 className="map-title">SELECT TARGET DISTRICT</h1>
+          <div className="map-eyebrow">◈ CYBEROFFICE FACILITY SURVEILLANCE RADAR ◈</div>
+          <h1 className="map-title">SELECT INCIDENT SECTOR</h1>
         </div>
         <div className="map-hud-right">
           <button className="btn btn-deck-trigger" onClick={onOpenDeck}>
@@ -66,10 +66,10 @@ export default function CityMap({
                 }
               }}
             >
-              {/* Radar Pulse for Active / Current Sector */}
+              {/* Radar Ping Pulse on current active sector */}
               {isCurrent && <div className="pin-radar-ring" />}
 
-              {/* Glowing District Marker */}
+              {/* Glowing Sector Pin Icon */}
               <div className="district-pin-icon">
                 <span className="pin-glyph">{ch.icon}</span>
                 <span className="pin-number">SECTOR {idx + 1}</span>
@@ -77,20 +77,20 @@ export default function CityMap({
 
               {/* Status Badge */}
               <div className="pin-status-pill">
-                {isDone ? 'SECURED ✔' : isCurrent ? 'BREACH ACTIVE ⚠' : isUnlocked ? 'READY' : 'LOCKED 🔒'}
+                {isDone ? 'SECURED ✔' : isCurrent ? 'UNDER ATTACK ⚠' : isUnlocked ? 'READY' : 'LOCKED 🔒'}
               </div>
 
-              {/* Hover Briefing Tooltip */}
+              {/* Hover Tooltip */}
               {isHovered && (
                 <div className="district-tooltip">
                   <div className="tt-threat" data-threat={ch.threat}>
-                    THREAT: {ch.threat}
+                    THREAT LEVEL: {ch.threat}
                   </div>
                   <div className="tt-title">{ch.title}</div>
-                  <div className="tt-sub">{ch.sub}</div>
+                  <div className="tt-sub">{ch.category}</div>
                   <div className="tt-brief">{ch.missionBrief}</div>
                   <div className="tt-action">
-                    {isUnlocked ? 'CLICK TO DEPLOY INVESTIGATION ▶' : 'LOCKED — CLEAR PREVIOUS SECTOR'}
+                    {isUnlocked ? 'CLICK TO DEPLOY INVESTIGATION ▶' : 'LOCKED — SECURE PREVIOUS SECTOR FIRST'}
                   </div>
                 </div>
               )}
@@ -99,13 +99,13 @@ export default function CityMap({
         })}
       </div>
 
-      {/* Map Bottom Status Bar */}
+      {/* Bottom Status Legend */}
       <div className="map-bottom-legend">
         <div className="legend-item">
           <span className="legend-dot green" /> Secured Sectors: {doneIndexes.length}/{CHAPTERS.length}
         </div>
         <div className="legend-item">
-          <span className="legend-dot cyan" /> Active Deployment: Sector {unlockedIndex + 1}
+          <span className="legend-dot cyan" /> Active Sector: {unlockedIndex + 1}
         </div>
         <div className="legend-item">
           <span className="legend-dot amber" /> Syndicate Target: PHANTOM / The Shoal

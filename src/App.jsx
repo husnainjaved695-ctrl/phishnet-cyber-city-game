@@ -1,7 +1,8 @@
-// PHISHNET: Cyber City Protocol
-// Full Visual Novel & Point-and-Click Detective Adventure (Summertime Saga style presentation)
+// CYBEROFFICE: Social Engineering Awareness Training Game
+// Visual Novel & Point-and-Click Detective Adventure
+// Comprehensive Curriculum Covering All Major Social Engineering Vectors
 
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import SceneBackground from './components/SceneBackground.jsx'
 import CharacterPortrait from './components/CharacterPortrait.jsx'
 import VisualNovelScene from './components/VisualNovelScene.jsx'
@@ -45,12 +46,12 @@ export default function App() {
   const [titleAnim, setTitleAnim] = useState(false)
   const audioUnlocked = useRef(false)
 
-  // Unlock Web Audio on first gesture
+  // Unlock Web Audio on first gesture and start cyber background music
   useEffect(() => {
     const unlock = () => {
       if (audioUnlocked.current) return
       audioUnlocked.current = true
-      audio.startAmbient()
+      audio.startMusic()
       window.removeEventListener('pointerdown', unlock)
     }
     window.addEventListener('pointerdown', unlock)
@@ -86,12 +87,22 @@ export default function App() {
     }
   }, [s.storyIdx, s.screen])
 
-  // Play incoming alert when entering email
+  // Play incoming alert when entering new incident
   useEffect(() => {
     if (s.screen === 'game') {
-      setTimeout(() => audio.newEmail(), 250)
+      const ch = CHAPTERS[s.chapterIdx]
+      const email = ch?.emails[s.emailIdx]
+      if (email?.type === 'phone_call') {
+        setTimeout(() => audio.vishingRing(), 250)
+      } else if (email?.type === 'usb_drop') {
+        setTimeout(() => audio.usbInsert(), 250)
+      } else if (email?.type === 'physical_tailgate') {
+        setTimeout(() => audio.badgeScan(), 250)
+      } else {
+        setTimeout(() => audio.newEmail(), 250)
+      }
     }
-  }, [s.emailIdx, s.screen])
+  }, [s.emailIdx, s.screen, s.chapterIdx])
 
   function pushToast(icon, text) {
     audio.achievement()
@@ -103,7 +114,7 @@ export default function App() {
   function grantAchievement(key, list) {
     if (list.includes(key)) return list
     const a = ACHIEVEMENTS[key] || { name: key, icon: '🏆' }
-    pushToast(a.icon, `Achievement Unlocked: ${a.name}`)
+    pushToast(a.icon, `Commendation: ${a.name}`)
     return [...list, key]
   }
 
@@ -116,6 +127,7 @@ export default function App() {
   // --- Screen transitions ---
   function startStory() {
     audio.incomingTransmission()
+    audio.startMusic()
     setS((p) => ({ ...p, screen: 'story', storyIdx: 0 }))
   }
 
@@ -291,45 +303,49 @@ export default function App() {
 
             {/* Right main menu card */}
             <div className="title-menu-card">
-              <div className="title-eyebrow">◈ CYBER CITY DEFENSE UNIT — FYP PROTOCOL ◈</div>
-              <h1 className="title-logo-text">PHISHNET</h1>
-              <div className="title-tagline">CYBER CITY PROTOCOL // 2041</div>
+              <div className="title-eyebrow">◈ CYBEROFFICE // FINAL YEAR PROJECT ◈</div>
+              <h1 className="title-logo-text">CYBEROFFICE</h1>
+              <div className="title-tagline">SOCIAL ENGINEERING AWARENESS TRAINING GAME</div>
               <p className="title-description">
-                A visual novel cyber crime investigation. Spot real-world phishing attacks, analyze cryptographic headers, and dismantle The Shoal before Cyber City goes dark.
+                A point-and-click detective training game. Detect real-world social engineering attacks: phishing, vishing phone scams, USB drop baiting, executive pretexting, and tailgating before company assets are compromised.
               </p>
 
               <div className="title-features-strip">
-                <span className="feature-pill">🔍 Real Header Forensics</span>
-                <span className="feature-pill">📱 Interactive CyberDeck</span>
-                <span className="feature-pill">⚔️ 6 Modern Attack Vectors</span>
+                <span className="feature-pill">✉️ Phishing & Smishing</span>
+                <span className="feature-pill">📞 Vishing & AI Voice Calls</span>
+                <span className="feature-pill">💾 USB Drop Baiting</span>
+                <span className="feature-pill">🚪 Physical Tailgating</span>
+                <span className="feature-pill">🎵 Cyber Soundtrack</span>
               </div>
 
               <div className="title-cta-group">
                 <button className="btn btn-mission-start" onClick={startStory}>
                   <span className="btn-glyph">▶</span>
                   <span className="btn-text-wrap">
-                    <span className="btn-label-primary">START INVESTIGATION</span>
-                    <span className="btn-label-sub">Begin CCDU Agent Briefing</span>
+                    <span className="btn-label-primary">START TRAINING SIMULATION</span>
+                    <span className="btn-label-sub">Begin Detective Briefing & Audio</span>
                   </span>
                 </button>
 
                 <div className="title-cta-subrow">
                   <button className="btn btn-secondary-vn" onClick={() => setS((p) => ({ ...p, screen: 'map' }))}>
-                    🗺️ SECTOR RADAR
+                    🗺️ FACILITY RADAR
                   </button>
                   <button className="btn btn-secondary-vn" onClick={() => setDeckOpen(true)}>
                     📱 CYBERPEDIA
                   </button>
                   <button className="btn btn-secondary-vn" onClick={toggleMute}>
-                    {muted ? '🔇' : '🔊'}
+                    {muted ? '🔇' : '🔊 MUSIC'}
                   </button>
                 </div>
               </div>
 
               <div className="title-bottom-footer">
-                <span>CCDU THREAT-APEX DEFENSE SYSTEM</span>
+                <span>CYBEROFFICE DEFENSE SIMULATION v4.2</span>
                 <span>•</span>
-                <span>ACADEMIC FYP SIMULATOR</span>
+                <span>ACADEMIC FYP</span>
+                <span>•</span>
+                <span>PRESS 'P' FOR CYBERDECK</span>
               </div>
             </div>
           </div>
@@ -342,7 +358,7 @@ export default function App() {
           <div className="story-vn-wrapper">
             <div className="story-nav-bar">
               <span className="intel-progress">INTEL BRIEFING {s.storyIdx + 1} / {STORY_PANELS.length}</span>
-              <button className="btn btn-sm btn-skip" onClick={goToMap}>SKIP TO MAP ▶▶</button>
+              <button className="btn btn-sm btn-skip" onClick={goToMap}>SKIP TO FACILITY RADAR ▶▶</button>
             </div>
 
             <VisualNovelScene
@@ -355,13 +371,13 @@ export default function App() {
               eyebrow={storyPanel.eyebrow}
               text={storyPanel.text}
               onContinue={nextStoryPanel}
-              continueLabel={s.storyIdx < STORY_PANELS.length - 1 ? 'Next Transmission ▶' : 'Deploy to Field Map ▶'}
+              continueLabel={s.storyIdx < STORY_PANELS.length - 1 ? 'Next Briefing ▶' : 'Deploy to CyberOffice Radar ▶'}
             />
           </div>
         )}
 
         {/* ============================================================
-            3. INTERACTIVE CITY MAP SCREEN (Summertime Saga town map)
+            3. INTERACTIVE FACILITY MAP SCREEN
             ============================================================ */}
         {s.screen === 'map' && (
           <CityMap
@@ -373,18 +389,18 @@ export default function App() {
         )}
 
         {/* ============================================================
-            4. CHAPTER INTRO BRIEFING (Visual Novel Briefing)
+            4. CHAPTER INTRO BRIEFING
             ============================================================ */}
         {s.screen === 'chapterIntro' && ch && (
           <div className="chapter-briefing-view">
             <div className="chapter-briefing-header">
               <div className="briefing-badge">
-                <span className="case-num">CASE {String(ch.id + 1).padStart(2, '0')}</span>
+                <span className="case-num">SECTOR {String(ch.id + 1).padStart(2, '0')}</span>
                 <span className="case-title">{ch.title}</span>
                 <span className="case-loc">📍 {ch.location}</span>
               </div>
               <div className="threat-indicator-pill" data-threat={ch.threat}>
-                THREAT: {ch.threat}
+                THREAT LEVEL: {ch.threat}
               </div>
             </div>
 
@@ -393,22 +409,22 @@ export default function App() {
               leftChar="agent"
               rightChar="echo"
               expression="analyzing"
-              eyebrow={`CASE ${ch.id + 1} // TACTICAL BRIEFING`}
+              eyebrow={`SECTOR ${ch.id + 1} // ${ch.category.toUpperCase()}`}
               text={ch.intro}
               onContinue={startCase}
-              continueLabel="▶ OPEN INBOX — BEGIN INVESTIGATION"
+              continueLabel="▶ OPEN WORKSPACE — BEGIN INCIDENT TRIAGE"
             />
 
             <div className="briefing-back-tray">
               <button className="btn btn-secondary-vn" onClick={goToMap}>
-                ← RETURN TO DISTRICT MAP
+                ← RETURN TO FACILITY RADAR
               </button>
             </div>
           </div>
         )}
 
         {/* ============================================================
-            5. GAMEPLAY / INVESTIGATION WORKBENCH
+            5. GAMEPLAY / INCIDENT INVESTIGATION WORKBENCH
             ============================================================ */}
         {s.screen === 'game' && ch && email && (
           <div className="investigation-screen-layout">
@@ -421,11 +437,11 @@ export default function App() {
               </div>
 
               <div className="inv-progress-chip">
-                INTERCEPT {s.emailIdx + 1} <span className="sep">/</span> {ch.emails.length}
+                INCIDENT {s.emailIdx + 1} <span className="sep">/</span> {ch.emails.length}
               </div>
             </div>
 
-            {/* Forensic Workbench split: Character Assistant on side, Email card in center */}
+            {/* Investigation Grid */}
             <div className="investigation-stage-grid">
               {/* Left Side: ECHO Assistant reaction portrait */}
               <div className="investigation-assistant-column">
@@ -442,19 +458,19 @@ export default function App() {
                     size={280}
                   />
                   <div className="assistant-speech-bubble">
-                    <div className="as-name">ECHO // TELEMETRY</div>
+                    <div className="as-name">ECHO // TELEMETRY ADVISOR</div>
                     <div className="as-text">
                       {s.answered
                         ? s.lastCorrect
-                          ? '“Threat neutralized, Agent! Pattern logged in CCDU defense ledger.”'
-                          : '“Breach confirmed! Notice where the discrepancy was hidden in the headers.”'
-                        : '“Examine the Cryptographic Headers and URL Sandbox before giving your verdict.”'}
+                          ? '“Threat neutralized! Behavioral and technical indicators verified in CCDU ledger.”'
+                          : '“Social engineering breach! Notice how the attacker exploited urgency or trust.”'
+                        : '“Analyze the protocol headers, voice waveform, or hardware payload before giving your verdict.”'}
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Center: The Email & Forensic Inspector Card */}
+              {/* Center: The Case Intercept Card */}
               <div className="investigation-main-column">
                 <EmailCard
                   email={email}
@@ -470,7 +486,7 @@ export default function App() {
         )}
 
         {/* ============================================================
-            6. CASE FAILED (Game Over)
+            6. CASE FAILED (Breach Occurred)
             ============================================================ */}
         {s.screen === 'caseFailed' && (
           <div className="result-vn-modal danger-theme">
@@ -478,8 +494,8 @@ export default function App() {
               <div className="result-header">
                 <div className="result-alert-icon">⚠️</div>
                 <div>
-                  <h2 className="result-title">BREACH DETECTED — PERIMETER COMPROMISED</h2>
-                  <div className="result-sub">The Shoal exploited vulnerabilities in your deduction.</div>
+                  <h2 className="result-title">SOCIAL ENGINEERING BREACH DETECTED</h2>
+                  <div className="result-sub">The attacker manipulated human cognitive biases to bypass defenses.</div>
                 </div>
               </div>
 
@@ -489,9 +505,9 @@ export default function App() {
                 rightChar="agent"
                 expression="warning"
                 eyebrow="DIRECTOR KOVACS // INCIDENT REVIEW"
-                text="Agent — you lost this perimeter. The Shoal counted on one second of haste or doubt. Every great investigator has suffered close calls — what separates us from them is our ability to adapt.\n\nInspect the telltale indicators: mismatched domains, spoofed SPF headers, and urgent countdowns. Re-arm your shields and run the sector again."
+                text="Detective Tyler — you lost this perimeter. The social engineer counted on a split-second of polite hesitation or curiosity.\n\nWhether it's a stranger asking you to hold a secure door, an urgent phone call demanding an MFA code, or a flash drive left in the breakroom: ALWAYS verify. Re-arm your shields and inspect this sector again."
                 onContinue={retryChapter}
-                continueLabel="↻ RETRY INVESTIGATION"
+                continueLabel="↻ RETRY INCIDENT SECTOR"
               />
 
               <div className="result-actions-row">
@@ -499,7 +515,7 @@ export default function App() {
                   ↻ RETRY SECTOR
                 </button>
                 <button className="btn btn-secondary-vn" onClick={goToMap}>
-                  ← DISTRICT MAP
+                  ← FACILITY RADAR
                 </button>
               </div>
             </div>
@@ -515,8 +531,8 @@ export default function App() {
               <div className="result-header">
                 <div className="result-alert-icon">🛡️</div>
                 <div>
-                  <h2 className="result-title">SECTOR {ch.id + 1} SECURED — THREAT NEUTRALIZED</h2>
-                  <div className="result-sub">{ch.title}: All phishing lures intercepted.</div>
+                  <h2 className="result-title">SECTOR {ch.id + 1} SECURED — ATTACK NEUTRALIZED</h2>
+                  <div className="result-sub">{ch.title}: All social engineering attempts identified and blocked.</div>
                 </div>
               </div>
 
@@ -528,11 +544,11 @@ export default function App() {
                 eyebrow="ECHO // SECTOR DEBRIEF"
                 text={
                   s.mistakesThisChapter === 0
-                    ? "Outstanding forensic deduction, Agent! Flawless streak across the entire district. The Shoal's campaign against this sector just went completely dark."
-                    : "Sector secured! We held the perimeter despite a few close calls. Your evidence logging prevented widespread civilian compromise. Next sector is already under attack."
+                    ? "Flawless psychological deduction, Detective! You saw right through every manipulation tactic, lookalike domain, and spoofed call without a single lapse in judgment."
+                    : "Sector secured! A few close calls, but your overall vigilance held the line and prevented data exfiltration. The next sector is already signaling alerts."
                 }
                 onContinue={goToMap}
-                continueLabel="NEXT DISTRICT DEPLOYMENT ▶"
+                continueLabel="DEPLOY TO NEXT SECTOR ▶"
               />
 
               <div className="stat-summary-grid">
@@ -550,13 +566,13 @@ export default function App() {
                 </div>
                 <div className="stat-summary-box">
                   <div className="stat-val">{s.mistakesThisChapter === 0 ? 'FLAWLESS' : `${s.mistakesThisChapter} CLOSE CALLS`}</div>
-                  <div className="stat-lbl">RATING</div>
+                  <div className="stat-lbl">EVALUATION</div>
                 </div>
               </div>
 
               <div className="result-actions-row">
                 <button className="btn btn-primary" onClick={goToMap}>
-                  SELECT NEXT DISTRICT ▶
+                  PROCEED TO NEXT SECTOR ▶
                 </button>
               </div>
             </div>
@@ -572,8 +588,8 @@ export default function App() {
               <div className="result-header">
                 <div className="result-alert-icon">👑</div>
                 <div>
-                  <h2 className="result-title">CYBER CITY IS SECURED</h2>
-                  <div className="result-sub">PHANTOM and The Shoal's Deep Hook Network have been dismantled.</div>
+                  <h2 className="result-title">CYBEROFFICE IS FULLY SECURED</h2>
+                  <div className="result-sub">All six social engineering vectors successfully countered.</div>
                 </div>
               </div>
 
@@ -582,10 +598,10 @@ export default function App() {
                 leftChar="director"
                 rightChar="echo"
                 expression="pleased"
-                eyebrow="COMMAND CITADEL // MISSION VICTORY"
-                text="Agent Tyler — on behalf of the Cyber City Defense Unit, outstanding work. You analyzed every spoofed domain, decoded weaponized QR traps, and unmasked PHANTOM's Ghost Protocol when they attempted to turn our own partner ECHO against us.\n\nYou didn't just play a simulation today — you proved that trained human deduction is the ultimate shield against cyber deception."
+                eyebrow="CYBEROFFICE COMMAND // FINAL EVALUATION"
+                text="Detective Tyler — outstanding performance. You proved that security is not just about firewalls and antivirus software; it is about human vigilance.\n\nYou unmasked digital phishing, decoded deepfake vishing calls, quarantined baiting USB drops, resisted executive pretexting, and defended our physical security doors against tailgaters.\n\nYou are now a certified Social Engineering Defense Specialist."
                 onContinue={restartGame}
-                continueLabel="START NEW INVESTIGATION ↻"
+                continueLabel="START NEW TRAINING SIMULATION ↻"
               />
 
               <div className="stat-summary-grid">
@@ -611,7 +627,7 @@ export default function App() {
 
               <div className="result-actions-row">
                 <button className="btn btn-primary" onClick={restartGame}>
-                  ↻ RESTART MISSION
+                  ↻ RESTART SIMULATION
                 </button>
                 <button className="btn btn-secondary-vn" onClick={() => setDeckOpen(true)}>
                   🎖️ VIEW BADGE DOSSIER

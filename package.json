@@ -1,7 +1,8 @@
 {
-  "name": "phishnet-cyber-city",
+  "name": "cyberoffice-game",
   "private": true,
   "version": "1.0.0",
+  "description": "CYBEROFFICE: Social Engineering Awareness Training Game",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,829 +1,881 @@
-// Expanded Comprehensive Chapters with 6 Attack Types
-// Real-world cyber threat vectors with full forensic inspection telemetry
+// CYBEROFFICE: Social Engineering Awareness Training Game
+// Comprehensive Curriculum Covering All Major Social Engineering Vectors:
+// 1. Phishing & Smishing (Digital Messaging)
+// 2. Vishing & Voice Social Engineering (Phone / Deepfakes)
+// 3. Baiting & Weaponized Media (Curiosity / USB Drops)
+// 4. Pretexting & Executive Fraud (Fabricated Identities & BEC)
+// 5. Tailgating & Physical Intrusion (Badge & Access Deception)
+// 6. Watering Hole & Supply Chain (Ecosystem & Vendor Hijacking)
 
 export const CHAPTERS = [
   {
     id: 0,
-    title: 'ROOKIE INBOX',
-    sub: 'First Contact — Mass Phishing & Urgency Traps',
-    icon: '📥',
-    location: 'SECTOR 1 — CIVILIAN DISTRICT',
+    title: 'PHISHING & SMISHING',
+    category: 'Digital Messaging Attacks',
+    sub: 'Module 1 — Spotting Urgent Inbox & SMS Traps',
+    icon: '✉️',
+    location: 'CYBEROFFICE — WORKSTATION LEVEL 1',
     threat: 'LOW',
-    sectorBg: 'city_map',
-    intro: `ECHO: "First intercept, Agent. PHANTOM starts every campaign with a rookie wave — low-effort, high-volume mass phishing. Lottery wins, fake suspensions, delivery scams. They blanket the city hoping someone panics and clicks.\n\n"Don't laugh at how obvious they look. Thousands of people fall for these every day. Learn why — because PHANTOM is already writing their harder version.\n\nFocus on three things: the sender domain, the urgency language, and what they're asking you to DO. You can also use your new FORENSIC TOOLS (Header & URL Inspector) to inspect hidden fingerprints."`,
-    missionBrief: 'Intercept 5 civilian emails. Stop PHANTOM\'s rookie wave from breaching civilian systems.',
+    sectorBg: 'ccdu_hub',
+    intro: `ECHO: "Welcome to CYBEROFFICE, Detective. Social engineering is the art of manipulating human psychology rather than hacking code. Attackers don't break through firewalls when they can simply trick an employee into opening the door.\n\n"PHANTOM's syndicate starts with deceptive digital messages: mass emails and SMS alerts (Smishing) designed to create sudden panic or excitement.\n\n"Examine the sender credentials, inspect cryptographic headers, and sandbox every link before making your call: SAFE or MALICIOUS SOCIAL ENGINEERING."`,
+    missionBrief: 'Neutralize 5 digital phishing and smishing lures targeting office staff.',
     emails: [
       {
         id: 'c0_e1',
-        from: 'claims-dept@intl-lottery-winners.biz',
-        subject: "🎉 YOU'VE WON $1,000,000 CASH PRIZE!!!",
-        body: `Dear Winner,\n\nCongratulations! Your email has been selected in our INTERNATIONAL LOTTERY DRAW to receive $1,000,000 in verified funds.\n\nTo claim your prize, reply within 24 HOURS with your full name, address, and a processing fee of $150 via gift card. Delay means forfeiture.\n\nAct now — clock is running.\n\nInternational Prize Coordination Bureau`,
+        type: 'email',
+        from: 'it-alerts@paypa1-security.com',
+        subject: 'URGENT: Corporate PayPal Billing Suspended in 24 Hours',
+        body: `Dear Office Administrator,\n\nWe detected unauthorized login attempts to your corporate PayPal account from an unrecognized IP.\n\nYour account will be PERMANENTLY CLOSED within 24 hours unless verified.\n\nVerify Immediately: paypa1-security.com/verify-now\n\n— PayPal Security Operations`,
         answer: 'phishing',
-        attackType: 'Mass Phishing / Advance Fee Scam',
+        attackType: 'Phishing (Typosquatting & Fear Bait)',
         headers: {
-          spf: 'FAIL: SoftFail (domain not authorized)',
-          dkim: 'NONE (signature missing)',
+          spf: 'FAIL (Domain not authorized)',
+          dkim: 'NONE',
           dmarc: 'FAIL',
-          originIp: '185.220.101.5 (Known Bulletproof Host)',
-          returnPath: 'bounce-trap@intl-lottery-winners.biz'
+          originIp: '185.220.101.44 (Foreign Bulletproof Proxy)',
+          returnPath: 'harvester@paypa1-security.com'
         },
         links: [
-          { text: 'Claim Prize Now', destination: 'http://intl-lottery-winners.biz/claim?id=992', isSuspicious: true }
+          { text: 'paypa1-security.com/verify-now', destination: 'https://paypa1-security.com/harvest', isSuspicious: true }
         ],
         attachment: null,
         flags: [
-          'Prize you never entered — classic psychological lure to trigger greed over caution',
-          'Artificial 24-hour deadline designed to induce cognitive rush',
-          'Sender domain is ".biz" — no legitimate lottery uses this TLD',
-          '"Processing fee via gift card" — gift cards are non-refundable and untraceable'
+          'Typosquatting: "paypa1" uses the numeral "1" instead of the letter "l"',
+          'Manufactured fear: 24-hour countdown designed to induce cognitive rush and panic',
+          'Generic greeting "Dear Office Administrator" instead of named account holder',
+          'Directs users to enter financial credentials into an external unverified domain'
         ]
       },
       {
         id: 'c0_e2',
-        from: 'security@paypa1-alerts.com',
-        subject: 'URGENT: Your Account Will Be Suspended in 24 Hours',
-        body: `Dear Customer,\n\nWe detected unusual activity on your PayPal account. Immediate action is required to prevent permanent suspension.\n\nYour window to act: 24 hours.\n\nClick here to verify: paypa1-alerts.com/verify-now\n\n— PayPal Security Team`,
+        type: 'sms',
+        from: '+1 (800) 555-0199 [SMS GATEWAY]',
+        subject: '📱 INCOMING SMS INTERCEPT // Mobile Phone Alert',
+        body: `[BANK ALERT] Urgent: A debit of $849.00 to 'Global Tech Imports' was attempted on your corporate corporate card.\n\nIf you did NOT authorize this transaction, click immediately to decline and freeze card:\nhttps://chase-mobile-sec.com/card-verify?id=8842`,
         answer: 'phishing',
-        attackType: 'Typosquatting & Fear Bait',
+        attackType: 'Smishing (SMS Social Engineering)',
         headers: {
-          spf: 'FAIL',
-          dkim: 'FAIL',
-          dmarc: 'FAIL',
-          originIp: '45.154.255.89 (Russia / Suspicious ASN)',
-          returnPath: 'harvester@paypa1-alerts.com'
+          spf: 'N/A (SMS Protocol)',
+          dkim: 'N/A',
+          dmarc: 'N/A',
+          originIp: 'SMS Gateway #4129 (Anonymous Web SMS Relayer)',
+          returnPath: 'N/A'
         },
         links: [
-          { text: 'paypa1-alerts.com/verify-now', destination: 'https://paypa1-alerts.com/credential-harvest', isSuspicious: true }
+          { text: 'https://chase-mobile-sec.com/card-verify', destination: 'https://chase-mobile-sec.com/harvest-cvv', isSuspicious: true }
         ],
         attachment: null,
         flags: [
-          '"paypa1" — the number 1 replacing the letter L (Typo-squatting)',
-          '"Dear Customer" — real financial institutions address you by your verified name',
-          'Threat of account suspension within 24 hours creates manufactured panic',
-          'Domain is completely separated from legitimate paypal.com'
+          'Smishing attack: shifts deception to personal mobile devices outside corporate network monitoring',
+          'Spoofed domain "chase-mobile-sec.com" does not belong to verified bank infrastructure',
+          'Harvests debit card numbers, PINs, and full billing details under the pretext of freezing card',
+          'Banks never demand credential logins via unsolicited SMS shortlinks'
         ]
       },
       {
         id: 'c0_e3',
-        from: 'sarah.chen@cybercity-defense.gov',
-        subject: 'Team lunch this Friday?',
-        body: `Hey Tyler!\n\nA few of us from the forensic lab are grabbing lunch at the ramen shop down the block on Friday around 12:30 if you want to join. No pressure, just let me know so I can reserve a table.\n\n— Sarah`,
+        type: 'email',
+        from: 'sarah.jenkins@cyberoffice-corp.com',
+        subject: 'Team lunch this Friday at the courtyard cafe?',
+        body: `Hey Tyler,\n\nA few of us from the accounting department are grabbing lunch at the Italian place across the street this Friday at 12:30.\n\nLet me know if you want to tag along so I can grab a larger table!\n\nBest,\nSarah Jenkins`,
         answer: 'safe',
         attackType: 'Legitimate Workplace Communication',
         headers: {
-          spf: 'PASS (cybercity-defense.gov)',
+          spf: 'PASS (cyberoffice-corp.com)',
           dkim: 'PASS',
           dmarc: 'PASS',
-          originIp: '10.241.4.12 (CCDU Internal Relay)',
-          returnPath: 'sarah.chen@cybercity-defense.gov'
+          originIp: '10.240.4.15 (Internal Exchange Relay)',
+          returnPath: 'sarah.jenkins@cyberoffice-corp.com'
         },
         links: [],
         attachment: null,
         flags: [
-          'Sender matches official internal organizational domain',
-          'Friendly, low-stakes tone — zero requests, links, or attachments',
-          'No financial asks, zero panic, zero urgency',
-          'Matches authentic peer workplace communication'
+          'Sender matches verified internal corporate email domain',
+          'Relaxed, friendly tone with zero urgency or emotional manipulation',
+          'No links, no requests for passwords, zero financial asks',
+          'Authentic internal workplace peer invitation'
         ]
       },
       {
         id: 'c0_e4',
-        from: 'delivery@usps-tracking-update.net',
-        subject: 'FINAL NOTICE: Your Package Could Not Be Delivered',
-        body: `We attempted delivery of your package at 10:42 AM. No one was available to receive.\n\nTo reschedule: confirm your address and pay a redelivery fee of $2.99 within 48 hours.\n\nFail to act and your item will be returned to sender.\n\nConfirm here: usps-tracking-update.net/reschedule`,
+        type: 'email',
+        from: 'postal-tracking@fedex-express-delivery.net',
+        subject: 'Action Required: Office Equipment Delivery Pending Redelivery Fee',
+        body: `Your scheduled shipment of 'Ergonomic Monitor Mounts' could not be completed today due to an incorrect suite number.\n\nA redelivery charge of $3.50 is required before dispatch.\n\nConfirm suite and pay fee: fedex-express-delivery.net/redeliver`,
         answer: 'phishing',
-        attackType: 'Smishing / Postal Fee Harvesting',
+        attackType: 'Delivery Fee Card Harvesting',
         headers: {
           spf: 'FAIL',
           dkim: 'NONE',
           dmarc: 'FAIL',
-          originIp: '194.26.29.112 (Foreign Proxy)',
-          returnPath: 'bounce@usps-tracking-update.net'
+          originIp: '94.156.65.112',
+          returnPath: 'bounce@fedex-express-delivery.net'
         },
         links: [
-          { text: 'usps-tracking-update.net/reschedule', destination: 'https://usps-tracking-update.net/creditcard-form', isSuspicious: true }
+          { text: 'fedex-express-delivery.net/redeliver', destination: 'https://fedex-express-delivery.net/checkout', isSuspicious: true }
         ],
         attachment: null,
         flags: [
-          'USPS official domain is usps.com, not a ".net" lookalike',
-          'Small $2.99 fee is a gateway to harvest credit card numbers and CVV codes',
-          'No package tracking number or recipient name is supplied',
-          'Vague delivery notification with artificial expiration window'
+          'Real FedEx operates strictly from fedex.com, not a ".net" lookalike domain',
+          'Small nominal fee ($3.50) is psychological bait to harvest credit card and CVV numbers',
+          'Lacks any valid commercial tracking number or recipient recipient verification',
+          'Classic delivery social engineering lure targeting office administration'
         ]
       },
       {
         id: 'c0_e5',
-        from: 'appointments@brightsmiledental.com',
-        subject: 'Reminder: Your Appointment Tomorrow at 2:00 PM',
-        body: `Hi Tyler,\n\nThis is a friendly reminder of your routine dental checkup tomorrow at 2:00 PM with Dr. Alvarez.\n\nIf you need to reschedule, please reply to this email or call us at (555) 204-1820.\n\nSee you soon!\n— Bright Smile Dental`,
+        type: 'email',
+        from: 'facilities@cyberoffice-corp.com',
+        subject: 'Notice: Scheduled Office HVAC Maintenance this Saturday',
+        body: `All Staff,\n\nPlease note our building facility contractors will perform scheduled air handling maintenance on Floors 3 through 6 this Saturday from 08:00 to 14:00.\n\nNo access restrictions will be in place. If you plan to work over the weekend, please carry your standard RFID access badge.\n\nRegards,\nFacilities Operations`,
         answer: 'safe',
-        attackType: 'Legitimate Appointment Notice',
+        attackType: 'Legitimate Internal Operations Broadcast',
         headers: {
-          spf: 'PASS',
+          spf: 'PASS (cyberoffice-corp.com)',
           dkim: 'PASS',
           dmarc: 'PASS',
-          originIp: '198.51.100.22 (Legitimate Healthcare Provider)',
-          returnPath: 'notifications@brightsmiledental.com'
+          originIp: '10.240.1.10',
+          returnPath: 'facilities@cyberoffice-corp.com'
         },
         links: [],
         attachment: null,
         flags: [
-          'Legitimate sender domain matching the dental clinic',
-          'Addresses recipient directly by first name',
-          'Zero suspicious links or credential asks',
-          'Offers standard telephone and email reply options'
+          'Authentic internal broadcast with valid domain credentials',
+          'Informs staff of routine operations without requesting credentials or actions',
+          'Reinforces security compliance by reminding staff to carry official RFID badges',
+          'Standard verified operational notice'
         ]
       }
     ]
   },
   {
     id: 1,
-    title: 'THE IMPERSONATORS',
-    sub: 'PHANTOM Clones the Brands You Trust',
-    icon: '🎭',
-    location: 'SECTOR 2 — CORPORATE DISTRICT',
+    title: 'VISHING & VOICE ATTACKS',
+    category: 'Voice Social Engineering',
+    sub: 'Module 2 — Telephone Scams & Deepfake Audio Pretexts',
+    icon: '📞',
+    location: 'CYBEROFFICE — CORPORATE CALL CENTER',
     threat: 'MEDIUM',
-    sectorBg: 'corporate_tower',
-    intro: `ECHO: "PHANTOM upgraded DEEP HOOK. This wave is different, Agent — they're wearing masks now. Microsoft. Amazon. Your own internal IT department. Every email looks real because they copied the exact CSS, logos, and typography.\n\n"Your edge: attackers can copy pixels, but they cannot forge cryptographic domains. Read every domain letter by letter, and use the URL Sandbox in your CyberDeck. One swapped character or rogue subdomain is the tell.\n\n"Eight corporate accounts were compromised last night. Don't let them breach this perimeter."`,
-    missionBrief: 'PHANTOM\'s brand impersonation campaign is active. Unmask 5 spoofed corporate emails.',
+    sectorBg: 'forensics_lab',
+    intro: `ECHO: "Warning: PHANTOM has deployed VISHING (Voice Phishing). When digital filters catch suspicious emails, social engineers pick up the phone.\n\n"Attackers use caller ID spoofing to display internal extensions like 'IT Help Desk' or executive numbers. Some even synthesize real-time AI deepfake voices of your CEO.\n\n"They exploit professional courtesy, urgency, and fear of authority to demand one-time MFA codes, employee passwords, and confidential wire authorizations over the phone. Let's inspect these voice intercepts!"`,
+    missionBrief: 'Identify 5 voice social engineering and deepfake telephone intercepts.',
     emails: [
       {
         id: 'c1_e1',
-        from: 'no-reply@microsft-security.com',
-        subject: 'Microsoft: Unusual Sign-In Activity Detected',
-        body: `We noticed a new sign-in to your Microsoft 365 account from an unrecognized IP in Eastern Europe.\n\nIf this wasn't you, secure your account immediately.\n\nConfirm Your Identity: microsft-security.com/auth-verify\n\n— Microsoft Security Team`,
+        type: 'phone_call',
+        from: 'CALLER ID: +1 (555) 019-4822 [Spoofed: IT Help Desk Ext. 402]',
+        subject: '📞 INCOMING TELEPHONE INTERCEPT // Desk Phone Recording',
+        body: `CALL TRANSCRIPT:\nCaller: "Hey Tyler, this is Kevin from Corporate IT Infrastructure. We're migrating your division's VPN certificates right now to avoid system outages.\n\nI just pushed an authorization prompt to your Microsoft Authenticator app. I need you to read off the 6-digit number on your screen right now so I can bind your workstation token. Hurry, the session expires in 20 seconds!"`,
         answer: 'phishing',
-        attackType: 'Brand Impersonation / Credential Harvester',
+        attackType: 'Vishing / MFA Token Theft (Voice Phishing)',
         headers: {
-          spf: 'FAIL (not microsoft.com)',
-          dkim: 'NONE',
-          dmarc: 'FAIL',
-          originIp: '185.196.220.14',
-          returnPath: 'collect@microsft-security.com'
+          spf: 'N/A (Voice Call)',
+          dkim: 'N/A',
+          dmarc: 'N/A',
+          originIp: 'SIP VoIP Trunk via Anonymous Overseas Gateway',
+          returnPath: 'VoIP Origin: Tor Exit Relay Node'
         },
-        links: [
-          { text: 'Confirm Your Identity', destination: 'https://microsft-security.com/auth-verify', isSuspicious: true }
-        ],
+        links: [],
         attachment: null,
+        vishingMeta: {
+          callerName: 'Kevin (Alleged IT Support)',
+          spoofedNumber: 'CCDU Internal Ext. 402',
+          backgroundNoise: 'Call Center Chatter & Telemarketing Murmurs',
+          acousticScore: 'Suspicious VoIP Jitter Detected'
+        },
         flags: [
-          '"microsft" — missing the letter "o" (classic typosquatting)',
-          'Real Microsoft notifications originate strictly from @microsoft.com',
-          'Vague alert lacks device name, browser user-agent, or exact timestamp',
-          'Urgency engineered to force quick clicking before checking URL'
+          'IT policy strictly dictates: Legit IT staff NEVER ask employees to read back MFA codes over the phone',
+          'Manufactured 20-second countdown engineered to prevent critical thinking',
+          'Caller ID spoofing: anyone can display arbitrary phone numbers with VoIP tools',
+          'Classic voice social engineering aiming to harvest session MFA tokens'
         ]
       },
       {
         id: 'c1_e2',
-        from: 'billing@amazon-payments-support.com',
-        subject: 'Invoice #48213 — Payment Overdue — Action Required',
-        body: `Your recent Amazon order payment has failed.\n\nPlease review the attached invoice (Invoice_48213.zip) and update your payment method within 24 hours to avoid order cancellation and account suspension.\n\n— Amazon Billing Support`,
+        type: 'phone_call',
+        from: 'CALLER ID: +1 (555) 234-9911 [CEO Executive Office Direct Line]',
+        subject: '📞 INCOMING TELEPHONE INTERCEPT // Urgent Voicemail',
+        body: `VOICEMAIL TRANSCRIPT (AI Acoustic Analysis):\n"Tyler, this is Jonathan Martin. I'm currently at the airport boarding a private charter to Zurich. My mobile signal is breaking up.\n\nI need you to contact accounting and execute an emergency wire of $142,000 to our Swiss consulting partner Alpine Holdings before 5 PM today. The details are in my follow-up memo. Do not call me back, I have to power down my device."`,
         answer: 'phishing',
-        attackType: 'Malware Dropper / Archive Lure',
+        attackType: 'AI Synthetic Voice Clone / Executive Vishing',
         headers: {
-          spf: 'FAIL',
-          dkim: 'FAIL',
-          dmarc: 'FAIL',
-          originIp: '91.240.118.42',
-          returnPath: 'dropper@amazon-payments-support.com'
+          spf: 'N/A',
+          dkim: 'N/A',
+          dmarc: 'N/A',
+          originIp: 'VoIP SIP Gateway #991',
+          returnPath: 'N/A'
         },
         links: [],
         attachment: {
-          name: 'Invoice_48213.zip',
-          type: 'Compressed Archive (ZIP)',
-          sandboxScan: 'MALICIOUS: Contains obfuscated VBScript Trojan Downloader'
+          name: 'Voicemail_Executive_Jonathan_Martin.wav',
+          type: 'Audio Recording (WAV)',
+          sandboxScan: 'CRITICAL: Acoustic spectral analysis indicates 99.2% probability of generative AI voice cloning'
+        },
+        vishingMeta: {
+          callerName: 'Jonathan Martin (Synthetic Voice)',
+          spoofedNumber: 'CEO Direct Line',
+          backgroundNoise: 'Synthesized Airport Jet Engine Ambience',
+          acousticScore: 'AI Deepfake Signature Detected'
         },
         flags: [
-          'Amazon official domain is amazon.com, not amazon-payments-support.com',
-          'Invoices delivered as .zip archives are classic malware delivery containers',
-          'Legitimate Amazon accounts handle billing through the official app dashboard',
-          'Manufactured 24-hour urgency coupled with account cancellation threat'
+          'Deepfake audio: attackers sample executive voices from public webinars and conferences to clone timbre',
+          '"Do not call me back" deliberately cuts off out-of-band verification',
+          'Urgent wire transfer request violating standard multi-signoff financial controls',
+          'Acoustic sandbox analysis detected synthetic robotic cadence and frequency artifacts'
         ]
       },
       {
         id: 'c1_e3',
-        from: 'account-security@dropbox.com',
-        subject: 'Dropbox: Password Reset Confirmation',
-        body: `Hi Tyler,\n\nYou recently requested a password reset for your Dropbox account.\n\nIf you made this request, no further action is needed. Your password has NOT been changed.\n\nIf you did not request this reset, you can safely ignore this email.\n\n— The Dropbox Team`,
+        type: 'phone_call',
+        from: 'CALLER ID: Ext. 2104 [Internal Directory: David Ross, QA Team]',
+        subject: '📞 INCOMING TELEPHONE INTERCEPT // Internal Desk Call',
+        body: `CALL TRANSCRIPT:\nCaller: "Hey Tyler! Just wanted to make sure you saw my Jira ticket for the new frontend test suite. Whenever you have 10 minutes this afternoon, let's hop on the regular Zoom bridge and walk through the test fixtures.\n\nNo hurry at all, whenever your meetings wrap up!"`,
         answer: 'safe',
-        attackType: 'Authentic Security Notification',
+        attackType: 'Legitimate Internal Collaboration Call',
         headers: {
-          spf: 'PASS (dropbox.com)',
+          spf: 'PASS',
           dkim: 'PASS',
           dmarc: 'PASS',
-          originIp: '162.125.64.1 (Dropbox NetBlocks)',
-          returnPath: 'no-reply@dropbox.com'
+          originIp: 'Internal PBX Extension 2104 (Building A, Floor 3)',
+          returnPath: 'N/A'
         },
         links: [],
         attachment: null,
+        vishingMeta: {
+          callerName: 'David Ross (QA Lead)',
+          spoofedNumber: 'None (Verified Internal PBX)',
+          backgroundNoise: 'Quiet Office Typing & Air Handling',
+          acousticScore: 'Natural Human Voice Verified'
+        },
         flags: [
-          'Sender domain matches official verified dropbox.com domain',
-          'Zero panic CTAs or urgent countdown clocks',
-          'Explicitly reassures user that account remains safe if ignored',
-          'Standard informational audit notification'
+          'Call originates from verified internal physical PBX line',
+          'Directs collaboration to established company tools (Jira, Zoom bridge)',
+          'Zero urgency, zero requests for credentials, passwords, or bypasses',
+          'Normal daily peer communication'
         ]
       },
       {
         id: 'c1_e4',
-        from: 'it-support@company-helpdesk-secure.com',
-        subject: 'IT DEPT: Mandatory Password Update — 2 Hours Remaining',
-        body: `All company employees are required to update their account passwords immediately due to a critical security incident detected on our network.\n\nFailure to comply within 2 hours will result in PERMANENT account lockout.\n\nUpdate Password Now: company-helpdesk-secure.com/portal\n\n— IT Security Operations`,
+        type: 'phone_call',
+        from: 'CALLER ID: +1 (800) 242-7338 [Spoofed: Corporate Bank Fraud Desk]',
+        subject: '📞 INCOMING TELEPHONE INTERCEPT // Automated Security Call',
+        body: `AUTOMATED ROBOCALL TRANSCRIPT:\n"This is an automated security broadcast from Corporate Commercial Banking. A suspicious wire attempt of $50,000 was flagged on your operating account.\n\nTo speak to a fraud specialist and cancel this transaction immediately, press 1 now and state your employee security PIN and social security number."`,
         answer: 'phishing',
-        attackType: 'Internal IT Impersonation',
+        attackType: 'Automated Vishing / Interactive Voice Response (IVR) Trap',
         headers: {
-          spf: 'FAIL',
-          dkim: 'NONE',
-          dmarc: 'FAIL',
-          originIp: '195.123.244.9',
-          returnPath: 'admin@company-helpdesk-secure.com'
+          spf: 'N/A',
+          dkim: 'N/A',
+          dmarc: 'N/A',
+          originIp: 'Foreign SIP Trunk',
+          returnPath: 'N/A'
         },
-        links: [
-          { text: 'company-helpdesk-secure.com/portal', destination: 'https://company-helpdesk-secure.com/portal', isSuspicious: true }
-        ],
+        links: [],
         attachment: null,
+        vishingMeta: {
+          callerName: 'Automated Fraud System (Spoofed)',
+          spoofedNumber: 'Bank 1-800 Fraud Desk',
+          backgroundNoise: 'Synthesized Automated Prompts',
+          acousticScore: 'External Robocall Dialer'
+        },
         flags: [
-          'External lookalike domain — not internal company intranet',
-          'Extreme 2-hour deadline designed to trigger adrenaline over reason',
-          '"Permanent lockout" threat is classic social engineering intimidation',
-          'Legitimate IT departments never force resets via external unverified portals'
+          'Automated IVR robocall designed to collect employee PINs and SSNs',
+          'Banks never solicit sensitive personal identifiers via inbound automated calls',
+          'Fabricated $50,000 transaction induces panic to bypass security training',
+          'Protocol mandates hanging up and calling the official number on the back of the physical bank card'
         ]
       },
       {
         id: 'c1_e5',
-        from: 'no-reply@zoom.us',
-        subject: 'Your Zoom Cloud Recording is Ready',
-        body: `Hi Tyler,\n\nYour cloud recording for 'CCDU Weekly Cyber Defense Sync' is now available.\n\nYou can view or download it from your Zoom account for the next 30 days.\n\n— The Zoom Team`,
+        type: 'phone_call',
+        from: 'CALLER ID: Ext. 1002 [Reception Desk // Building Security]',
+        subject: '📞 INCOMING TELEPHONE INTERCEPT // Front Desk Call',
+        body: `CALL TRANSCRIPT:\nCaller: "Hi Tyler, this is Maria at the front reception desk. We have a package delivery from DHL for your department that requires a physical signature.\n\nCould you or someone from your team swing by the lobby whenever you get a break to sign for it?\n\nThank you!"`,
         answer: 'safe',
-        attackType: 'Legitimate Cloud Notification',
+        attackType: 'Legitimate Reception Notification',
         headers: {
-          spf: 'PASS (zoom.us)',
+          spf: 'PASS',
           dkim: 'PASS',
           dmarc: 'PASS',
-          originIp: '170.114.52.10',
-          returnPath: 'no-reply@zoom.us'
+          originIp: 'Front Desk Terminal Extension 1002',
+          returnPath: 'N/A'
         },
-        links: [
-          { text: 'View Recording', destination: 'https://zoom.us/rec/share/abc123xyz', isSuspicious: false }
-        ],
+        vishingMeta: {
+          callerName: 'Maria (Front Desk Reception)',
+          spoofedNumber: 'Verified Lobby PBX',
+          backgroundNoise: 'Lobby Chimes & Footsteps',
+          acousticScore: 'Verified Internal PBX Audio'
+        },
+        links: [],
         attachment: null,
         flags: [
-          'Sender and link match zoom.us official domain',
-          'Routine automated recording notice',
-          'Zero requests for passwords or credit card credentials',
-          'Matches standard SaaS notification format'
+          'Authentic internal call from physical building reception desk',
+          'Requests employee to physically come to reception to sign for delivery',
+          'Zero requests for digital credentials or sensitive data over phone',
+          'Standard physical office procedure'
         ]
       }
     ]
   },
   {
     id: 2,
-    title: 'SPEAR & WHALE',
-    sub: 'Targeted Infiltration — BEC & Weaponized Macros',
-    icon: '🎯',
-    location: 'SECTOR 3 — EXECUTIVE TOWERS',
+    title: 'BAITING & USB DROPS',
+    category: 'Curiosity & Physical Baiting Attacks',
+    sub: 'Module 3 — The Parking Lot Flash Drive Trap',
+    icon: '💾',
+    location: 'CYBEROFFICE — BREAKROOM & PARKING LOT',
     threat: 'HIGH',
-    sectorBg: 'corporate_tower',
-    intro: `ECHO: "Agent — take a breath. This wave is bespoke. PHANTOM scraped public filings, LinkedIn rosters, and conference attendance logs. They know our names, our leadership hierarchy, and our project codenames.\n\n"This is Spear Phishing and Business Email Compromise (BEC). The sender line will say 'Director Kovacs' or 'CEO Martin', and the ask will sound urgent and confidential: 'Wire funds immediately', or 'Enable macros to read this contract'.\n\n"The truth is in the headers: inspect the Return-Path and reply-to fields. The display name can lie, but cryptographic authentication cannot."`,
-    missionBrief: 'Neutralize 5 targeted executive spear-phishing attacks before funds are compromised.',
+    sectorBg: 'forensics_lab',
+    intro: `ECHO: "Look down, Agent. Social engineers know human curiosity is one of the most powerful vulnerabilities. This is BAITING.\n\n"Attackers deliberately leave physical USB flash drives in parking lots, elevator bays, or breakrooms with enticing labels like 'Executive Salaries 2041' or 'Confidential Staff Layoff List'.\n\n"The moment a curious employee plugs that flash drive into their work PC, an automated BadUSB payload or HID attack injects malware into the corporate network within seconds. Never plug unknown media into your workstation!"`,
+    missionBrief: 'Analyze 5 physical media and curiosity baiting incidents around the building.',
     emails: [
       {
         id: 'c2_e1',
-        from: 'j.martin.ceo@yourcompany.com (Reply-to: exec-j.martin@outlook-mail.co)',
-        subject: 'Quick favor before I board — very urgent',
-        body: `Tyler,\n\nAbout to board my flight to Tokyo. No time to call but I need you to purchase 5 Apple gift cards ($200 each) for an emergency client dinner presentation — it's sensitive, please keep this strictly between us.\n\nEmail me the card codes as soon as you have them. I will expense it as soon as I touch down.\n\nThanks — you\'re saving my life here.\nJ. Martin, CEO`,
+        type: 'usb_drop',
+        from: 'PHYSICAL OBJECT INCIDENT // Location: 2nd Floor Breakroom Table',
+        subject: '💾 PHYSICAL USB FLASH DRIVE DISCOVERED',
+        body: `INCIDENT REPORT // PHYSICAL SECURITY:\nA metallic SanDisk 64GB USB flash drive was found on the coffee table in the employee breakroom.\n\nPhysical Label (Handwritten Sticker): "CONFIDENTIAL — Q4 EXECUTIVE SALARY & BONUS ROSTER.xlsx"\n\nAn employee considered plugging it into their laptop to find out who owned it. Forensic sandbox inspection was requested.`,
         answer: 'phishing',
-        attackType: 'Executive Impersonation (CEO Fraud / BEC)',
+        attackType: 'USB Drop Attack / Hardware BadUSB Baiting',
         headers: {
-          spf: 'FAIL (Spoofed From header)',
-          dkim: 'NONE',
-          dmarc: 'FAIL',
-          originIp: '103.208.220.19',
-          returnPath: 'exec-j.martin@outlook-mail.co'
+          spf: 'N/A (Physical Hardware Device)',
+          dkim: 'N/A',
+          dmarc: 'N/A',
+          originIp: 'N/A',
+          returnPath: 'N/A'
         },
         links: [],
-        attachment: null,
+        attachment: {
+          name: 'Device_Analysis_USB_VID_0483.bin',
+          type: 'Hardware Emulation (BadUSB Keystroke Injector)',
+          sandboxScan: 'CRITICAL: Microcontroller emulates USB Keyboard (Rubber Ducky). Injects hidden PowerShell reverse shell in 0.4 seconds upon insertion.'
+        },
         flags: [
-          'Mismatched Reply-To header pointing to external outlook-mail.co address',
-          'Request for untraceable gift cards is the single biggest BEC hallmark',
-          '"Keep this strictly between us" isolates victim from company verification channels',
-          '"About to board flight" provides a manufactured excuse for why phone calls cannot be taken'
+          'Classic USB Drop attack: exploiting curiosity and salary gossip to bypass network defenses',
+          'Handwritten sticker designed to lure staff into opening weaponized spreadsheets',
+          'Hardware is programmed as a Human Interface Device (HID) that types terminal commands at 1000 WPM',
+          'Golden Rule: NEVER insert found physical media into any corporate or personal machine'
         ]
       },
       {
         id: 'c2_e2',
-        from: 'legal@ccdu-contracts-portal.net',
-        subject: 'Re: Confidential Mutual NDA — Final Execution Copy',
-        body: `Please review and digitally countersign the attached legal agreement (NDA_Execution_v4.docm) before 5:00 PM today.\n\nNote: Because this file contains secure digital notarization macros, you must click 'Enable Content / Enable Macros' when prompted by Word to execute.\n\n— Legal & Compliance Department`,
+        type: 'email',
+        from: 'perks@employee-rewards-exclusive.biz',
+        subject: '🎁 Congratulations! Claim Your Free $100 Starbucks Card',
+        body: `Dear Employee,\n\nAs part of our Q3 Employee Appreciation Week, you have been selected to receive a complimentary $100 Starbucks Digital Gift Card.\n\nTo activate your card, download and run the rewards claim assistant: Rewards_Setup_v2.exe\n\nEnjoy your coffee!\n— Corporate Employee Perks Committee`,
         answer: 'phishing',
-        attackType: 'Weaponized Macro Document (.docm)',
+        attackType: 'Digital Baiting / Malicious Executable Trojan',
         headers: {
           spf: 'FAIL',
           dkim: 'NONE',
           dmarc: 'FAIL',
-          originIp: '185.244.25.101',
-          returnPath: 'dropper@ccdu-contracts-portal.net'
+          originIp: '185.196.220.30',
+          returnPath: 'dropper@employee-rewards-exclusive.biz'
         },
         links: [],
         attachment: {
-          name: 'NDA_Execution_v4.docm',
-          type: 'Macro-Enabled Word Document',
-          sandboxScan: 'CRITICAL: Embedded VBA macro drops PowerShell reverse shell payload'
+          name: 'Rewards_Setup_v2.exe',
+          type: 'Windows Executable (.exe)',
+          sandboxScan: 'MALICIOUS: Trojan Infostealer. Harvests browser stored passwords and crypto wallets.'
         },
         flags: [
-          '.docm extensions indicate macro-enabled files — standard attack vector for malware droppers',
-          'Explicit instruction to "Enable Macros" is how attackers bypass Word sandbox defenses',
-          '"Re:" prefix manufactured to simulate an ongoing conversation thread',
-          'Sender domain is an unverified external third-party domain'
+          'Digital baiting: offering free tangible goods (gift cards, gadgets) in exchange for downloading software',
+          'Delivering an executable file (.exe) disguised as a "rewards assistant"',
+          'External sender domain ends in .biz with zero internal HR sponsorship',
+          'Legitimate corporate perk programs never require employees to run arbitrary .exe installers'
         ]
       },
       {
         id: 'c2_e3',
-        from: 'director.kovacs@cybercity-defense.gov',
-        subject: 'Q3 Incident Response Review — Thursday Agenda',
-        body: `Tyler,\n\nAttached is the agenda draft for Thursday\'s IR debrief with the City Council. Take a look when you have a free minute and let me know if you want to add the recent Quishing telemetry to the slide deck.\n\nNo rush on this.\n\n— Kovacs`,
+        type: 'usb_drop',
+        from: 'IT LOGISTICS DISPATCH // Location: IT Help Desk Station',
+        subject: '💾 OFFICIAL CORPORATE ASSET DEPLOYMENT: Encrypted Recovery Key',
+        body: `IT ASSET TRANSFER TICKET #88412:\nHardware: IronKey D300S Hardware-Encrypted USB Drive\nSerial: IK-99412-SEC\nDelivered directly by Senior Systems Engineer to Employee with signed chain-of-custody transfer document.\n\nPurpose: Secure offline BitLocker cryptographic recovery keys for Division Backup.`,
         answer: 'safe',
-        attackType: 'Authentic Internal Briefing',
-        headers: {
-          spf: 'PASS (cybercity-defense.gov)',
-          dkim: 'PASS',
-          dmarc: 'PASS',
-          originIp: '10.241.0.1 (Director\'s Direct Terminal)',
-          returnPath: 'director.kovacs@cybercity-defense.gov'
-        },
-        links: [],
-        attachment: {
-          name: 'IR_Review_Agenda.pdf',
-          type: 'Standard Adobe PDF Document',
-          sandboxScan: 'CLEAN: No scripts, no external URI callbacks detected'
-        },
-        flags: [
-          'Sender and cryptographic headers match Director Kovacs\' verified terminal',
-          'Attached document is a clean PDF without active script payloads',
-          '"No rush on this" — opposite of artificial panic engineering',
-          'References authentic internal departmental matters'
-        ]
-      },
-      {
-        id: 'c2_e4',
-        from: 'payroll-benefits@yourcompany-portal.org',
-        subject: 'MANDATORY: 2041 Health Coverage Re-Enrollment Required',
-        body: `Dear Colleague,\n\nDue to our mid-year benefits migration, all employees must log in to the benefits portal before end of business today to verify dependents. Failure to re-enroll will result in coverage termination on Friday.\n\nAccess Portal: yourcompany-portal.org/login\n\n— Human Resources`,
-        answer: 'phishing',
-        attackType: 'HR Benefits Fear Lure',
-        headers: {
-          spf: 'FAIL',
-          dkim: 'NONE',
-          dmarc: 'FAIL',
-          originIp: '94.156.65.18',
-          returnPath: 'phish@yourcompany-portal.org'
-        },
-        links: [
-          { text: 'yourcompany-portal.org/login', destination: 'https://yourcompany-portal.org/harvest', isSuspicious: true }
-        ],
-        attachment: null,
-        flags: [
-          'Domain ends in .org instead of verified corporate domain',
-          'Threatening loss of medical healthcare coverage is an extreme emotional manipulator',
-          'Same-day deadline with zero prior notice from company management',
-          'Directs users to enter corporate credentials on an external website'
-        ]
-      },
-      {
-        id: 'c2_e5',
-        from: 'alex.rivera@infosec-conference.org',
-        subject: 'Great chatting about defensive rate-limiting in Berlin!',
-        body: `Hi Tyler,\n\nReally enjoyed our discussion after the API Security panel last week. You made a great point about token buckets vs leaky buckets for DDOS mitigation.\n\nWould love to connect on LinkedIn when you have a moment. Catch you at the next summit!\n\nBest,\nAlex Rivera\nSenior Security Researcher`,
-        answer: 'safe',
-        attackType: 'Legitimate Professional Networking',
+        attackType: 'Legitimate Chain-of-Custody Hardware Transfer',
         headers: {
           spf: 'PASS',
           dkim: 'PASS',
           dmarc: 'PASS',
-          originIp: '198.51.100.44',
-          returnPath: 'alex.rivera@infosec-conference.org'
+          originIp: '10.240.0.1 (IT Systems Registry)',
+          returnPath: 'N/A'
         },
         links: [],
+        attachment: {
+          name: 'BitLocker_Key_Manifest.pdf',
+          type: 'Clean Document (PDF)',
+          sandboxScan: 'CLEAN: Certified IronKey hardware signature verified in enterprise Active Directory'
+        },
+        flags: [
+          'Verified chain-of-custody documentation with signed IT logistics ticket',
+          'Enterprise hardware-encrypted media assigned by authorized staff member in person',
+          'Registered asset serial number matches internal inventory database',
+          'Legitimate IT infrastructure procedure'
+        ]
+      },
+      {
+        id: 'c2_e4',
+        type: 'qr_drop',
+        from: 'PHYSICAL POSTER INCIDENT // Location: Office Elevator Lobby',
+        subject: '📷 PHYSICAL FLYER WITH QR CODE: "Company Wellness App"',
+        body: `PHYSICAL SECURITY DISCOVERY:\nA glossy poster was taped to the elevator lobby mirror:\n\n"NEW: Download the Official CyberOffice Wellness & Mental Health App! Track fitness and earn bonus PTO days. Scan the QR code below on your smartphone to install."\n\n[ QR_CODE_WELLNESS_APP.PNG ]`,
+        answer: 'phishing',
+        attackType: 'Physical Quishing / Rogue QR Code Baiting',
+        headers: {
+          spf: 'N/A (Physical Flyer)',
+          dkim: 'N/A',
+          dmarc: 'N/A',
+          originIp: 'N/A',
+          returnPath: 'N/A'
+        },
+        links: [],
+        attachment: {
+          name: 'QR_Code_Elevator_Scan.png',
+          type: 'QR Code Decoded URL',
+          sandboxScan: 'DANGER: QR decodes to http://cyberoffice-wellness-login.com/apk-dropper (Malicious Mobile Spyware)'
+        },
+        flags: [
+          'Physical Quishing: placing malicious QR codes in high-traffic physical areas (elevators, breakrooms)',
+          'Promise of free PTO days and wellness perks exploits curiosity and desire for benefits',
+          'Directs users to download unvetted mobile apps (.apk / mobile profiles) outside official app stores',
+          'Facilities and HR never deploy company software via anonymous tape-on flyers'
+        ]
+      },
+      {
+        id: 'c2_e5',
+        type: 'email',
+        from: 'hr@cyberoffice-corp.com',
+        subject: 'Quarterly Employee Wellness Webinar Schedule',
+        body: `Hi Team,\n\nOur quarterly live webinar on 'Ergonomics & Work-Life Balance' will take place next Wednesday at 2:00 PM via Microsoft Teams.\n\nYou can view the topic agenda on our internal SharePoint portal:\nhttps://intranet.cyberoffice-corp.com/wellness\n\nNo downloads or sign-ups required. See you there!\n— HR Department`,
+        answer: 'safe',
+        attackType: 'Legitimate Corporate Wellness Notice',
+        headers: {
+          spf: 'PASS (cyberoffice-corp.com)',
+          dkim: 'PASS',
+          dmarc: 'PASS',
+          originIp: '10.240.2.14',
+          returnPath: 'hr@cyberoffice-corp.com'
+        },
+        links: [
+          { text: 'intranet.cyberoffice-corp.com/wellness', destination: 'https://intranet.cyberoffice-corp.com/wellness', isSuspicious: false }
+        ],
         attachment: null,
         flags: [
-          'Specific, verifiable context regarding an actual event',
-          'Zero requests for passwords, money, or software installations',
-          'Completely relaxed, non-urgent tone',
-          'Legitimate networking email'
+          'Official verified internal domain and internal intranet URL',
+          'Explicitly confirms: "No downloads or sign-ups required"',
+          'Zero suspicious attachments or third-party credential prompts',
+          'Standard verified HR communication'
         ]
       }
     ]
   },
   {
     id: 3,
-    title: 'QUISHING & SMISHING',
-    sub: 'Mobile Attack Vectors — QR Codes & MFA Push Traps',
-    icon: '📱',
-    location: 'SECTOR 4 — METRO TECH UNIVERSITY',
+    title: 'PRETEXTING & EXECUTIVE FRAUD',
+    category: 'Fabricated Identity & BEC',
+    sub: 'Module 4 — Business Email Compromise & Fake Auditors',
+    icon: '🎭',
+    location: 'CYBEROFFICE — EXECUTIVE SUITE & FINANCE',
     threat: 'HIGH',
-    sectorBg: 'university',
-    intro: `ECHO: "Alert! PHANTOM has bypassed traditional desktop mail gateways. They know enterprise spam filters inspect text and URLs — so they began embedding links inside QR CODES (Quishing) and sending urgent SMS alerts (Smishing).\n\n"When a user scans a QR code with their personal phone, corporate network protections are bypassed. The phone opens an uninspected phishing page.\n\n"Inspect the QR code in our sandbox scanner, examine the destination IP, and beware of MFA push bombing traps. Students and faculty in Sector 4 are getting hit right now."`,
-    missionBrief: 'Neutralize 5 modern Quishing and mobile social engineering attacks across the campus network.',
+    sectorBg: 'corporate_tower',
+    intro: `ECHO: "Agent, pay close attention to PRETEXTING. In a pretexting attack, the criminal invents an elaborate, believable persona: a government regulatory auditor, an angry executive, or an outside legal counsel.\n\n"They leverage social pressure: 'If you don't release this information immediately, the company will face fines', or 'The CEO instructed me to handle this confidentially'.\n\n"Always verify identities through known, independent channels. Never bypass security protocols based on claimed authority!"`,
+    missionBrief: 'Protect company assets from Business Email Compromise and pretexting fraud.',
     emails: [
       {
         id: 'c3_e1',
-        from: 'mfa-security@university-authenticator.net',
-        subject: 'Action Required: Upgrade to 2FA Authenticator v2.4',
-        body: `Dear Faculty & Students,\n\nTo comply with new cybersecurity mandates, all campus users must migrate their Multi-Factor Authenticator.\n\nScan the QR code below using your mobile camera or Authenticator app to bind your device.\n\n[ QR_CODE_AUTHENTICATOR_SETUP.PNG ]\n\nDo not share this QR code with anyone.\n— IT Identity & Access Services`,
+        type: 'email',
+        from: 'compliance-audits@sec-regulations-portal.org',
+        subject: 'URGENT: Mandatory Subpoena Compliance — Employee PII Required by 5:00 PM',
+        body: `Dear Financial Controller,\n\nPursuant to Federal Regulatory Compliance Audit #SEC-2041-9982, your firm has been selected for an emergency payroll compliance inspection.\n\nPlease upload the complete unredacted employee W-2 forms, Social Security Numbers, and direct deposit routing tables to our secure regulatory portal before 5:00 PM today.\n\nFailure to comply carries statutory penalties of $50,000 per business day.\n\nUpload Records: sec-regulations-portal.org/secure-drop\n\n— Office of Regulatory Oversight`,
         answer: 'phishing',
-        attackType: 'Quishing (QR Code Phishing)',
+        attackType: 'Pretexting / Regulatory Impersonation Fraud',
         headers: {
           spf: 'FAIL',
           dkim: 'NONE',
           dmarc: 'FAIL',
-          originIp: '185.174.136.21',
-          returnPath: 'harvest@university-authenticator.net'
+          originIp: '194.87.144.88',
+          returnPath: 'harvester@sec-regulations-portal.org'
         },
-        links: [],
-        attachment: {
-          name: 'QR_Authenticator_Setup.png',
-          type: 'Image (PNG QR Code)',
-          sandboxScan: 'DANGER: QR decodes to http://university-authenticator.net/session-hijack'
-        },
+        links: [
+          { text: 'sec-regulations-portal.org/secure-drop', destination: 'https://sec-regulations-portal.org/pii-harvest', isSuspicious: true }
+        ],
+        attachment: null,
         flags: [
-          'QR code in email shifts the attack from protected PC to an unmanaged smartphone',
-          'Domain "university-authenticator.net" is an external phishing lure',
-          'Scanning fake MFA QR codes enrolls attacker-controlled authenticator tokens',
-          'Universities never push MFA enrollment via unauthenticated PNG images'
+          'Pretexting: fabricating a legal/regulatory authority role to intimidate staff into compliance',
+          'Demands complete unredacted employee PII, SSNs, and banking routing details',
+          'Extravagant financial penalty threats ($50,000/day) engineered to induce panic',
+          'Domain ends in ".org" — real government agencies use official ".gov" domains'
         ]
       },
       {
         id: 'c3_e2',
-        from: 'alerts@chase-mobile-sec.com',
-        subject: 'SMS ALERT: Debit Card Locked due to Suspicious ATM Withdrawal',
-        body: `CHASE FRAUD ALERT: We restricted your debit card ending in 4102 after a $450 ATM withdrawal attempt in Miami, FL.\n\nIf this was NOT you, immediately unlock your card here:\nhttps://chase-mobile-sec.com/unlock?auth=91823\n\nCall 1-800-CHASE for assistance.`,
+        type: 'email',
+        from: 'ceo.office@cyberoffice-corp.com (Reply-To: ceo-exec-direct@consulting-mail.co)',
+        subject: 'Confidential project — Need 5 gift cards right now',
+        body: `Tyler,\n\nI am currently in an all-day closed-door board meeting regarding our upcoming corporate acquisition. I cannot take any phone calls.\n\nI need you to run to the convenience store across the street and purchase 5 Apple gift cards ($200 each) for our client delegation. Scratch the backs and send me high-resolution photos of the codes ASAP.\n\nKeep this strictly between us until the announcement.\n\nJ. Martin\nChief Executive Officer`,
         answer: 'phishing',
-        attackType: 'Smishing / Banking Credential Harvester',
+        attackType: 'Business Email Compromise (BEC) / CEO Gift Card Fraud',
         headers: {
-          spf: 'FAIL',
+          spf: 'FAIL (Spoofed From Header)',
           dkim: 'NONE',
           dmarc: 'FAIL',
-          originIp: '45.144.225.10',
-          returnPath: 'sms-gw@chase-mobile-sec.com'
+          originIp: '103.208.220.55',
+          returnPath: 'ceo-exec-direct@consulting-mail.co'
         },
-        links: [
-          { text: 'https://chase-mobile-sec.com/unlock', destination: 'https://chase-mobile-sec.com/card-pin-steal', isSuspicious: true }
-        ],
+        links: [],
         attachment: null,
         flags: [
-          'Domain "chase-mobile-sec.com" does not belong to Chase (chase.com)',
-          'Fabricated ATM withdrawal creates intense fear of monetary loss',
-          'Link destination asks for card number, PIN, and online banking password',
-          'Real banks never text links demanding complete card unlock credentials'
+          'Classic BEC: CEO impersonation demanding untraceable gift cards',
+          'Mismatched Reply-To header pointing to external @consulting-mail.co mailbox',
+          '"Keep this strictly between us" isolates employee from consulting coworkers or managers',
+          '"In closed-door meeting, no phone calls" prevents the victim from picking up the phone to verify'
         ]
       },
       {
         id: 'c3_e3',
-        from: 'registrar@tech-university.edu',
-        subject: 'Fall Semester Grade Submissions — Deadline Dec 15',
-        body: `Dear Faculty,\n\nPlease remember that all undergraduate final grades must be submitted to the Registrar Portal by 5:00 PM on Friday, December 15.\n\nIf you have grading discrepancies, please contact the department chair.\n\nRegistrar Office\nTech University`,
+        type: 'email',
+        from: 'legal@cyberoffice-corp.com',
+        subject: 'Annual Conflict of Interest Disclosure — Reminder',
+        body: `Dear Staff,\n\nThis is a friendly reminder that all department leads must submit their annual Conflict of Interest disclosure on the internal compliance portal by November 30.\n\nPlease log in via our standard Okta Single Sign-On dashboard and complete the form under the Compliance tab.\n\nThank you,\nLegal & Compliance Team`,
         answer: 'safe',
-        attackType: 'Legitimate Academic Announcement',
+        attackType: 'Legitimate Corporate Compliance Notice',
         headers: {
-          spf: 'PASS (tech-university.edu)',
+          spf: 'PASS (cyberoffice-corp.com)',
           dkim: 'PASS',
           dmarc: 'PASS',
-          originIp: '131.215.12.8 (Campus Mail Server)',
-          returnPath: 'registrar@tech-university.edu'
+          originIp: '10.240.1.22',
+          returnPath: 'legal@cyberoffice-corp.com'
         },
         links: [],
         attachment: null,
         flags: [
-          'Official ".edu" campus domain verified with full SPF/DKIM pass',
-          'Standard seasonal academic reminder with reasonable deadline',
-          'Zero requests for passwords, MFA tokens, or credit cards',
-          'Authentic educational notice'
+          'Official verified internal legal department domain with full SPF/DKIM pass',
+          'Directs employees to log in through their existing Okta SSO dashboard, not external links',
+          'Reasonable multi-week deadline without aggressive penalty threats',
+          'Authentic annual compliance routine'
         ]
       },
       {
         id: 'c3_e4',
-        from: 'security-notify@microsoft-mfa-verify.com',
-        subject: 'URGENT: Approve 47 pending sign-in requests',
-        body: `Multiple sign-in attempts detected for your corporate account from IP 192.0.2.1 (Tor Exit Node).\n\nTo reject these attempts and reset your token, scan the QR code below or click Approve Cancel:\n\n[ EMERGENCY_MFA_RESET_QR.PNG ]\n\n— Microsoft Identity Protection`,
+        type: 'email',
+        from: 'vendor-support@hvac-cooling-facility.com',
+        subject: 'Server Room Chiller Emergency Inspection — Requesting Escort Bypass Code',
+        body: `Urgent Attention: Facilities Management\n\nOur remote telemetry detected temperature spikes in your Main Data Center server racks on Floor 3. If temperatures exceed 85°F, automatic thermal shutdowns will trigger.\n\nOur on-call technician Mark is arriving at your security gate in 10 minutes. Please issue him an emergency unescorted Tier-3 RFID server room badge to resolve this before systems crash.\n\n— Apex HVAC Cooling Services`,
         answer: 'phishing',
-        attackType: 'MFA Fatigue / Push Bombing Phishing',
+        attackType: 'Physical Pretexting / Server Room Social Engineering',
         headers: {
           spf: 'FAIL',
           dkim: 'NONE',
           dmarc: 'FAIL',
-          originIp: '194.26.29.99',
-          returnPath: 'bomber@microsoft-mfa-verify.com'
+          originIp: '45.154.255.19',
+          returnPath: 'infiltrate@hvac-cooling-facility.com'
         },
         links: [],
-        attachment: {
-          name: 'EMERGENCY_MFA_RESET_QR.PNG',
-          type: 'Image (PNG QR Code)',
-          sandboxScan: 'MALICIOUS: Redirects to OAuth device login hijack endpoint'
-        },
+        attachment: null,
         flags: [
-          'MFA Fatigue attack: saturating victim with alerts to induce panic-approval',
-          'Fake Microsoft domain: microsoft-mfa-verify.com',
-          'QR code disguised as "emergency reset" captures current session tokens',
-          'Microsoft never delivers MFA resets via embedded PNG QR codes'
+          'Pretexting urgency: fabricating server room thermal emergency to gain physical data center access',
+          'Attempts to bypass standard physical security protocol (demanding unescorted Tier-3 badge)',
+          'External vendor domain does not match verified facilities contractor registry',
+          'Protocol requirement: NEVER grant unescorted server room access without verified work order'
         ]
       },
       {
         id: 'c3_e5',
-        from: 'noreply@github.com',
-        subject: '[GitHub] Personal Access Token Expiration Notice',
-        body: `Hi Tyler,\n\nYour personal access token 'ccdu-dev-token' will expire in 7 days.\n\nYou can renew or regenerate this token in your GitHub account developer settings:\nhttps://github.com/settings/tokens\n\n— GitHub`,
+        type: 'email',
+        from: 'accounting@cyberoffice-corp.com',
+        subject: 'Expense Reimbursement Report #EX-9041 Approved',
+        body: `Hi Tyler,\n\nYour travel expense report #EX-9041 for the Security Summit ($482.50) has been approved by your manager and queued for the Friday direct deposit cycle.\n\nYou can review the itemized breakdown anytime in the employee portal.\n\nRegards,\nAccounting Team`,
         answer: 'safe',
-        attackType: 'Legitimate Developer Notification',
+        attackType: 'Legitimate Expense Confirmation',
         headers: {
-          spf: 'PASS (github.com)',
+          spf: 'PASS',
           dkim: 'PASS',
           dmarc: 'PASS',
-          originIp: '192.30.252.202',
-          returnPath: 'noreply@github.com'
+          originIp: '10.240.3.11',
+          returnPath: 'accounting@cyberoffice-corp.com'
         },
-        links: [
-          { text: 'https://github.com/settings/tokens', destination: 'https://github.com/settings/tokens', isSuspicious: false }
-        ],
+        links: [],
         attachment: null,
         flags: [
-          'Verified official github.com sender and link destination',
-          'Standard 7-day advance maintenance notice',
-          'Does not ask for current credentials or secrets in email',
-          'Directs user to navigate to their existing settings'
+          'Matches real ongoing business activities and verified internal travel report',
+          'Zero requests for passwords, card details, or external logins',
+          'Full SPF, DKIM, and DMARC alignment from company accounting servers',
+          'Routine internal financial confirmation'
         ]
       }
     ]
   },
   {
     id: 4,
-    title: 'SUPPLY CHAIN & INVOICE HIJACK',
-    sub: 'Compromised Vendors — IBAN Swaps & Rogue OAuth Apps',
-    icon: '⛓️',
-    location: 'SECTOR 5 — CITY MEMORIAL HOSPITAL',
+    title: 'TAILGATING & PHYSICAL BREACH',
+    category: 'Physical Social Engineering',
+    sub: 'Module 5 — Badge Deception & The Polite Door Trap',
+    icon: '🚪',
+    location: 'CYBEROFFICE — BUILDING RECEPTION & SECURE DOORS',
     threat: 'CRITICAL',
-    sectorBg: 'hospital',
-    intro: `ECHO: "Emergency priority! PHANTOM has breached our medical supply vendor. This is a Supply Chain Attack — the vendor's actual account is compromised.\n\n"The email is coming from a REAL vendor address, but PHANTOM edited the invoice PDF to swap the bank wire IBAN to an offshore shell account. Once funds are wired, the hospital\'s emergency pharmaceutical supplies won\'t ship.\n\n"You must check the banking details against previous records, inspect the digital signatures on invoices, and watch out for rogue cloud OAuth consent grants asking for mailbox access."`,
-    missionBrief: 'Protect City Memorial Hospital from supply chain fraud and rogue cloud integration lures.',
+    sectorBg: 'city_map',
+    intro: `ECHO: "Detective, social engineering doesn't just happen on screens — it happens at our physical security doors! This is TAILGATING (or Piggybacking).\n\n"Attackers exploit polite human instincts. They dress as delivery drivers holding heavy coffee trays, or pretend they forgot their employee badge, hoping an employee will kindly hold the door open for them.\n\n"Once inside, a physical intruder can plug rogue devices into empty network jacks, plant USB drop traps, or snoop on whiteboard passwords. Let's inspect these physical perimeter incidents!"`,
+    missionBrief: 'Neutralize 5 physical social engineering and tailgating incidents at the office perimeter.',
     emails: [
       {
         id: 'c4_e1',
-        from: 'accounting@medisupply-global.com',
-        subject: 'UPDATE: New Banking Details for Invoice #MS-90422 ($84,000)',
-        body: `Dear Hospital Procurement Team,\n\nPlease note our treasury department recently switched banking partners due to an ongoing financial audit.\n\nFor all pending invoices, including #MS-90422 (Surgical Ventilator Filters), please remit payment to our new overseas account:\n\nBank: Sovereign Alpine Bank\nIBAN: CH93 0000 0000 8492 1102 9\nBeneficiary: MediSupply Holdings Ltd (Cyprus)\n\nAttached is the revised invoice PDF.\n— MediSupply Global Billing`,
+        type: 'physical_tailgate',
+        from: 'PHYSICAL ACCESS REPORT // East Security Turnstiles (08:42 AM)',
+        subject: '🚪 PHYSICAL INCIDENT: Delivery Driver Holding Heavy Boxes at Secure Door',
+        body: `CCTV LOG & GUARD REPORT:\nA person wearing a courier uniform is standing directly behind you at the badge-access security door holding two large catering coffee urns and several boxes.\n\nThey smile and say: "Good morning! My hands are completely full here — could you please catch the door for me before it latches?"\n\nSecurity badge check: They are NOT wearing any visible CyberOffice contractor or visitor badge.`,
         answer: 'phishing',
-        attackType: 'Vendor Compromise / IBAN Wire Swap',
+        attackType: 'Tailgating / Piggybacking (Exploiting Politeness)',
         headers: {
-          spf: 'PASS (Compromised Vendor Mailbox)',
-          dkim: 'PASS',
-          dmarc: 'PASS',
-          originIp: '185.14.30.12 (Attacker logging in from foreign IP)',
-          returnPath: 'accounting@medisupply-global.com'
+          spf: 'N/A (Physical Security)',
+          dkim: 'N/A',
+          dmarc: 'N/A',
+          originIp: 'Physical Access Door #2 (East Wing)',
+          returnPath: 'N/A'
         },
         links: [],
-        attachment: {
-          name: 'Invoice_MS-90422_Revised.pdf',
-          type: 'PDF Document',
-          sandboxScan: 'SUSPICIOUS: PDF metadata shows author changed 10 minutes ago via non-vendor system'
-        },
+        attachment: null,
         flags: [
-          'Classic IBAN Swap: sudden change of bank wire instructions on an existing vendor relationship',
-          'Account is in a different foreign jurisdiction (Cyprus / Switzerland) unrelated to vendor headquarters',
-          '"Ongoing financial audit" is a standard social engineering pretext',
-          'Protocol requirement: NEVER change vendor bank details without secondary out-of-band phone verification'
+          'Classic tailgating tactic: holding heavy items to make it socially awkward for employees to say no',
+          'Individual possesses zero verified visitor or contractor credentials',
+          'Security protocol: EVERY person entering secure facilities must badge in individually ("One badge, one entry")',
+          'Correct response: Direct the delivery person to the front reception desk for proper sign-in and escort'
         ]
       },
       {
         id: 'c4_e2',
-        from: 'security@cloud-oauth-verify.com',
-        subject: 'Action Required: Grant Authorization to "Medical Records Sync Tool"',
-        body: `A new application 'Hospital EMR Sync Utility' has requested permission to access your Microsoft 365 cloud environment.\n\nPermissions Requested:\n• Read all user emails\n• Send email on your behalf\n• Access files anytime\n\nGrant Permissions: cloud-oauth-verify.com/oauth/consent\n\n— Healthcare Cloud Security`,
+        type: 'physical_tailgate',
+        from: 'INCIDENT LOG // Floor 4 Engineering Wing Access Door',
+        subject: '🚪 PHYSICAL INCIDENT: "I Forgot My Badge on My Desk"',
+        body: `SECURITY INTERCEPT:\nA person dressed in business casual attire follows an engineer toward the restricted R&D laboratory door.\n\nWhen the engineer taps their RFID badge, the stranger rushes forward: "Oh thank goodness, I forgot my badge on my desk when I went down for coffee! Mind if I squeeze in with you? I'm late for my standup with the cloud team."`,
         answer: 'phishing',
-        attackType: 'Illicit OAuth Consent Grant (Cloud Phishing)',
+        attackType: 'Physical Social Engineering / Familiarity Exploitation',
         headers: {
-          spf: 'FAIL',
-          dkim: 'NONE',
-          dmarc: 'FAIL',
-          originIp: '94.130.180.22',
-          returnPath: 'oauth@cloud-oauth-verify.com'
+          spf: 'N/A',
+          dkim: 'N/A',
+          dmarc: 'N/A',
+          originIp: 'Door Reader R&D-04',
+          returnPath: 'N/A'
         },
-        links: [
-          { text: 'Grant Permissions', destination: 'https://cloud-oauth-verify.com/oauth/consent?app=evil_stealer', isSuspicious: true }
-        ],
+        links: [],
         attachment: null,
         flags: [
-          'Illicit OAuth Grant: attacker does not need your password if you grant permissions to their rogue app',
-          'Requested permissions are excessive: "Read all user emails", "Send on your behalf"',
-          'Domain cloud-oauth-verify.com is an attacker-controlled endpoint, not Microsoft/Google',
-          'Bypasses 2FA because the app receives an API refresh token directly'
+          'Pretext of "forgot my badge" exploits social desire to avoid confrontation',
+          'Claiming urgency ("late for standup") creates pressure to let them through without question',
+          'Restricted R&D areas house proprietary source code and intellectual property',
+          'Protocol: Staff who forget badges must report to Security for a verified temporary pass'
         ]
       },
       {
         id: 'c4_e3',
-        from: 'dr.lin@city-memorial.hospital.org',
-        subject: 'Updated ICU On-Call Roster for Next Week',
-        body: `Hi Team,\n\nPlease find the finalized ICU pediatric coverage schedule for next week attached. Let me know by Thursday if anyone needs shift swaps.\n\nThanks everyone for your hard work,\nDr. Cheryl Lin\nChief Medical Informatics Officer`,
+        type: 'physical_tailgate',
+        from: 'VISITOR MANAGEMENT LOG // Front Lobby Security Desk',
+        subject: '🚪 VISITOR REGISTRY: Pre-Registered Hardware Auditor Escort',
+        body: `SECURITY REGISTRY RECORD #VR-4029:\nVisitor: Elena Rostova, Certified ISO 27001 Lead Auditor\nIdentity: Government Passport verified by Security Guard on duty\nBadge Issued: Yellow Visitor Badge #V-14 (Logged in security database)\nEscort: Director Kovacs personally greeting visitor at reception desk.`,
         answer: 'safe',
-        attackType: 'Legitimate Hospital Internal Roster',
-        headers: {
-          spf: 'PASS (city-memorial.hospital.org)',
-          dkim: 'PASS',
-          dmarc: 'PASS',
-          originIp: '10.200.4.15 (Hospital Internal LAN)',
-          returnPath: 'dr.lin@city-memorial.hospital.org'
-        },
-        links: [],
-        attachment: {
-          name: 'ICU_Schedule_Nov.pdf',
-          type: 'Clean Document (PDF)',
-          sandboxScan: 'CLEAN: Verified authentic PDF structure'
-        },
-        flags: [
-          'Official verified hospital domain and internal IP origin',
-          'Standard routine shift schedule sent to medical staff',
-          'Clean attachment with zero malicious scripts or external links',
-          'Authentic internal communications'
-        ]
-      },
-      {
-        id: 'c4_e4',
-        from: 'maintainers@npm-security-alert.org',
-        subject: 'SECURITY ALERT: Vulnerability in express-session-auth. Install Patch Now',
-        body: `CRITICAL CVE-2041-9921 found in your application dependency tree.\n\nTo patch immediately, update your package.json to the hotfixed version:\n\nnpm install express-session-auth@9.9.1-patch\n\nOr download the prebuilt binary tarball: npm-security-alert.org/tarball.tgz\n\n— NPM Security Team`,
-        answer: 'phishing',
-        attackType: 'Poisoned Software Supply Chain Package',
-        headers: {
-          spf: 'FAIL',
-          dkim: 'NONE',
-          dmarc: 'FAIL',
-          originIp: '194.87.144.12',
-          returnPath: 'dropper@npm-security-alert.org'
-        },
-        links: [
-          { text: 'npm-security-alert.org/tarball.tgz', destination: 'https://npm-security-alert.org/malicious-dropper.tgz', isSuspicious: true }
-        ],
-        attachment: null,
-        flags: [
-          'Official NPM registry alerts come from npmjs.com or github.com, not npm-security-alert.org',
-          'Instructs developers to install an unverified third-party patch containing a backdoored postinstall script',
-          'Fabricated CVE designed to panic engineers into pushing untested code',
-          'Poisoned dependency supply chain attack'
-        ]
-      },
-      {
-        id: 'c4_e5',
-        from: 'procurement@city-memorial.hospital.org',
-        subject: 'PO #88412 Approved — Standard Medical Oxygen Shipment',
-        body: `Hello Vendor,\n\nPurchase Order #88412 for our monthly clinical oxygen cylinder replenishment has been formally approved by accounting.\n\nDelivery scheduled for Tuesday dock 4 as usual.\n\nRegards,\nHospital Procurement`,
-        answer: 'safe',
-        attackType: 'Legitimate Purchase Order Confirmation',
+        attackType: 'Legitimate Authorized Visitor Escort',
         headers: {
           spf: 'PASS',
           dkim: 'PASS',
           dmarc: 'PASS',
-          originIp: '10.200.1.20',
-          returnPath: 'procurement@city-memorial.hospital.org'
+          originIp: 'Lobby Security Terminal',
+          returnPath: 'N/A'
         },
         links: [],
         attachment: null,
         flags: [
-          'Authentic internal hospital procurement notification',
-          'Matches existing regular scheduled vendor delivery routine',
-          'Zero requests for altered bank accounts or expedited gift cards',
-          'Verified cryptographic signatures'
+          'Government photo ID verified against corporate pre-registration list',
+          'Official visitor badge issued and logged in security database',
+          'Direct escort by authorized department director',
+          'Follows 100% of physical access security compliance standards'
+        ]
+      },
+      {
+        id: 'c4_e4',
+        type: 'physical_tailgate',
+        from: 'PHYSICAL INCIDENT // 1st Floor Printing Room Dumpster',
+        subject: '🗑️ PHYSICAL SNOOPING INCIDENT: Dumpster Diving in Recycling Bin',
+        body: `SECURITY PATROL REPORT:\nA clean-shaven individual wearing high-visibility work vest was spotted sifting through paper shredding bins and recycling dumpsters outside the HR printing office at 07:15 AM.\n\nWhen questioned by security guards, they claimed: "I\'m just auditing paper recycling density for building green sustainability." They had no company ID.`,
+        answer: 'phishing',
+        attackType: 'Dumpster Diving / Physical Information Harvesting',
+        headers: {
+          spf: 'N/A',
+          dkim: 'N/A',
+          dmarc: 'N/A',
+          originIp: 'Dumpster Bay #3',
+          returnPath: 'N/A'
+        },
+        links: [],
+        attachment: null,
+        flags: [
+          'Dumpster diving: searching waste bins for discarded passwords, network diagrams, and customer PII',
+          'High-visibility vest provides a false veneer of official authority',
+          'Lack of identification proves unauthorized physical reconnaissance',
+          'Proper protocol mandates locked shredding consoles for all sensitive paper waste'
+        ]
+      },
+      {
+        id: 'c4_e5',
+        type: 'email',
+        from: 'security-team@cyberoffice-corp.com',
+        subject: 'Reminder: Badge-In Protocol & Anti-Tailgating Awareness',
+        body: `All Employees,\n\nAs a reminder to ensure the safety of all staff, our facility requires individual badge-in at all turnstiles and security doors. Never hold doors open for individuals without active badges.\n\nIf someone asks you to let them in, kindly direct them to the front reception desk.\n\n— CyberOffice Physical Security Team`,
+        answer: 'safe',
+        attackType: 'Legitimate Security Awareness Broadcast',
+        headers: {
+          spf: 'PASS',
+          dkim: 'PASS',
+          dmarc: 'PASS',
+          originIp: '10.240.1.5',
+          returnPath: 'security-team@cyberoffice-corp.com'
+        },
+        links: [],
+        attachment: null,
+        flags: [
+          'Official verified physical security team broadcast',
+          'Promotes cybersecurity culture and anti-tailgating vigilance',
+          'Zero requests for passwords, money, or sensitive disclosures',
+          'Standard verified corporate safety awareness notice'
         ]
       }
     ]
   },
   {
     id: 5,
-    title: 'THE FINAL BAIT: GHOST PROTOCOL',
-    sub: 'PHANTOM\'s Endgame — AiTM & Synthetic Impersonation',
+    title: 'SUPPLY CHAIN & WATERING HOLE',
+    category: 'Ecosystem & Vendor Social Engineering',
+    sub: 'Module 6 — The IBAN Wire Swap & The Final Showdown',
     icon: '👑',
-    location: 'CYBER CITY — COMMAND CITADEL — BREACH IMMINENT',
+    location: 'CYBEROFFICE — CENTRAL SERVERS & EXECUTIVE SUITE',
     threat: 'CRITICAL',
     sectorBg: 'forensics_lab',
-    intro: `ECHO: "Rook... emergency lockdown! PHANTOM has launched GHOST PROTOCOL. This is the apex of modern cyber warfare.\n\n"They aren't just spoofing domains anymore. They are deploying Adversary-in-the-Middle (AiTM) reverse proxies that can clone legitimate sessions, stealing session authentication cookies even through hardware 2FA.\n\n"And worse: PHANTOM has synthesized AI voice models and is now impersonating ME — your own partner ECHO.\n\n"If you receive an email claiming to be from me — inspect the cryptographic domain! My true secure channel is ONLY 'ccdu.cybercity.gov'. Trust evidence over emotion. This city\'s entire power grid rests on your final verdict!"`,
-    missionBrief: 'Defeat PHANTOM\'s Ghost Protocol campaign and save Cyber City from blackout.',
+    intro: `ECHO: "Detective, this is PHANTOM's endgame: The Supply Chain & Watering Hole attack!\n\n"When attackers cannot breach our direct defenses, they compromise our trusted partners. They hijack ongoing invoice email threads between us and our vendors to swap bank wire IBANs, or compromise websites our employees visit daily.\n\n"And now, PHANTOM is deploying their ultimate deception: impersonating ME, your own AI guide, with spoofed emergency restore links.\n\n"Trust evidence, verify every bank detail out-of-band, and protect CyberOffice once and for all!"`,
+    missionBrief: 'Defeat PHANTOM\'s supply chain deception and secure CyberOffice permanently.',
     emails: [
       {
         id: 'c5_e1',
-        from: 'login-verify@microsoft.com (Proxied via: evil-proxy-aitm.net)',
-        subject: 'Security Alert: Verify Identity via SSO Portal',
-        body: `We detected a sign-in attempt from an unrecognized workstation.\n\nSign in to review recent activity:\nhttps://login.microsoftonline.com.evil-proxy-aitm.net/login\n\n— Microsoft Identity Operations`,
+        type: 'email',
+        from: 'billing@office-tech-hardware.com',
+        subject: 'UPDATE: New Banking Wire Instructions for Invoice #PO-8829 ($94,500)',
+        body: `Dear CyberOffice Accounts Payable,\n\nPlease note our treasury department recently transitioned to a new corporate banking institution due to an ongoing financial audit.\n\nFor all pending invoices, including #PO-8829 (Enterprise Server Hardware), please remit payment to our new overseas account:\n\nBank: Sovereign Alpine Reserve Bank\nIBAN: CH93 0000 0000 8492 1102 9\nBeneficiary: Office Tech International Holdings (Cyprus)\n\nAttached is the revised PDF invoice.\n— Office Tech Global Billing`,
         answer: 'phishing',
-        attackType: 'AiTM (Adversary-in-the-Middle) Reverse Proxy',
+        attackType: 'Supply Chain Vendor Compromise (IBAN Wire Swap)',
         headers: {
-          spf: 'FAIL (Proxy IP mismatch)',
-          dkim: 'FAIL',
-          dmarc: 'FAIL',
-          originIp: '185.220.101.44 (Evilginx Reverse Proxy)',
-          returnPath: 'stealer@evil-proxy-aitm.net'
+          spf: 'PASS (Compromised Vendor Mailbox)',
+          dkim: 'PASS',
+          dmarc: 'PASS',
+          originIp: '185.14.30.12 (Attacker logged in from foreign proxy)',
+          returnPath: 'billing@office-tech-hardware.com'
         },
-        links: [
-          { text: 'https://login.microsoftonline.com.evil-proxy-aitm.net/login', destination: 'https://login.microsoftonline.com.evil-proxy-aitm.net/login', isSuspicious: true }
-        ],
-        attachment: null,
+        links: [],
+        attachment: {
+          name: 'Invoice_PO-8829_Revised.pdf',
+          type: 'PDF Document',
+          sandboxScan: 'SUSPICIOUS: PDF metadata modified 12 minutes ago by external actor'
+        },
         flags: [
-          'AiTM Reverse Proxy: the domain ends in ".evil-proxy-aitm.net", not "microsoft.com"',
-          'The real Microsoft login page is proxied through the attacker server to harvest session cookies',
-          'Bypasses conventional 2FA by intercepting the session token post-authentication',
-          'Always inspect the domain right before the first single slash'
+          'Vendor IBAN Swap: one of the costliest social engineering crimes globally',
+          'Attacker compromised legitimate vendor email, but changed wire destination to an offshore shell account',
+          'Account beneficiary is in an unrelated overseas jurisdiction (Cyprus / Switzerland)',
+          'Absolute Rule: NEVER change vendor banking details without secondary out-of-band telephone verification'
         ]
       },
       {
         id: 'c5_e2',
-        from: 'director.kovacs@cybercity-defense.gov',
-        subject: 'URGENT AUDIO: Immediate Wire Authorization Needed',
-        body: `Tyler,\n\nI am currently in an emergency closed-door hearing with the Mayor. Listen to my attached voice memo immediately — we need you to sign off on the emergency grid defense budget allocation.\n\n[ Attached: VoiceMemo_Director_Kovacs.mp3 ]\n\nDo not call me back, I cannot step out.\n— Kovacs`,
+        type: 'email',
+        from: 'login-verify@microsoftonline.com.evil-proxy-aitm.net',
+        subject: 'Security Alert: Single Sign-On Re-Authentication Required',
+        body: `Your Microsoft 365 session has expired.\n\nPlease log in to re-authenticate your desktop session:\nhttps://login.microsoftonline.com.evil-proxy-aitm.net/auth\n\n— Microsoft Identity Systems`,
         answer: 'phishing',
-        attackType: 'AI Synthetic Voice Clone / Vishing Lure',
+        attackType: 'Adversary-in-the-Middle (AiTM) Reverse Proxy',
         headers: {
-          spf: 'FAIL (Spoofed From address)',
-          dkim: 'NONE',
+          spf: 'FAIL',
+          dkim: 'FAIL',
           dmarc: 'FAIL',
-          originIp: '91.240.118.88',
-          returnPath: 'synthetic@shoal-ghost-proxy.biz'
+          originIp: '185.220.101.99 (Evilginx Reverse Proxy)',
+          returnPath: 'stealer@evil-proxy-aitm.net'
         },
-        links: [],
-        attachment: {
-          name: 'VoiceMemo_Director_Kovacs.mp3',
-          type: 'Audio File (MP3)',
-          sandboxScan: 'SUSPICIOUS: Acoustic analysis indicates 99.4% probability of AI deepfake voice synthesis'
-        },
+        links: [
+          { text: 'https://login.microsoftonline.com.evil-proxy-aitm.net/auth', destination: 'https://login.microsoftonline.com.evil-proxy-aitm.net/auth', isSuspicious: true }
+        ],
+        attachment: null,
         flags: [
-          'AI Deepfake Voice Scam: attackers synthesize supervisor voice samples from public speeches',
-          'Header check reveals SPF and DKIM fail — Director Kovacs did not send this',
-          '"Do not call me back" is engineered to prevent the victim from speaking directly to the real Director',
-          'Emergency financial requests via email violate CCDU protocol'
+          'AiTM Reverse Proxy: the domain ends in ".evil-proxy-aitm.net", NOT "microsoft.com"',
+          'Proxies the real Microsoft login screen in real-time to steal active session cookies',
+          'Bypasses conventional 2FA authenticators by intercepting post-authentication session cookies',
+          'Always inspect the domain immediately preceding the first slash'
         ]
       },
       {
         id: 'c5_e3',
-        from: 'admin@cybercity-defense.gov',
-        subject: 'CCDU Defense Grid: Certificate Authority Key Rotation Complete',
-        body: `All Agents,\n\nThe scheduled 90-day SHA-384 root certificate rotation for the municipal power defense grid completed at 02:00 UTC.\n\nAll endpoints updated automatically via internal group policy. No agent action is required.\n\n— CCDU System Administration`,
+        type: 'email',
+        from: 'sysadmin@cyberoffice-corp.com',
+        subject: 'Scheduled Backup Verification Complete — All Systems Green',
+        body: `All Teams,\n\nThe automated weekend snapshot and off-site immutable backup synchronization completed successfully at 04:00 UTC.\n\nAll server health metrics are within optimal baselines. No action required.\n\n— CyberOffice Infrastructure Team`,
         answer: 'safe',
-        attackType: 'Authentic Infrastructure Maintenance Notice',
+        attackType: 'Legitimate Infrastructure Status Report',
         headers: {
-          spf: 'PASS (cybercity-defense.gov)',
+          spf: 'PASS (cyberoffice-corp.com)',
           dkim: 'PASS',
           dmarc: 'PASS',
-          originIp: '10.241.0.2',
-          returnPath: 'admin@cybercity-defense.gov'
+          originIp: '10.240.0.4',
+          returnPath: 'sysadmin@cyberoffice-corp.com'
         },
         links: [],
         attachment: null,
         flags: [
-          'Full cryptographic pass from official CCDU government domain',
-          'Explicitly clarifies: "No agent action is required"',
-          'Zero links, zero downloads, zero requests for credentials',
-          'Routine automated sysadmin broadcast'
+          'Full cryptographic pass from official corporate infrastructure servers',
+          'Informational status report with zero requests for credentials or downloads',
+          'Explicitly confirms "No action required"',
+          'Routine automated maintenance confirmation'
         ]
       },
       {
         id: 'c5_e4',
-        from: 'echo-emergency@ccdu-cybercity.net',
-        subject: '⚠ ECHO: Emergency — Restore Comms Link NOW',
-        body: `ROOK — this is ECHO! My primary telemetry core has been disconnected by PHANTOM\'s jamming pod!\n\nI am losing contact with the command server. You must click this emergency link IMMEDIATELY to inject the failover cryptographic key, or our connection is severed forever!\n\nRestore ECHO Connection: restore-echo-link.net/reconnect\n\nHurry! There are only 30 seconds left!`,
+        type: 'email',
+        from: 'echo-emergency@cyberoffice-defense.net',
+        subject: '⚠ ECHO: Emergency Telemetry Link Severed — Restore NOW',
+        body: `ROOK — this is ECHO! PHANTOM has compromised our primary cloud node!\n\nI am losing contact with the command server. You must click this emergency failover link IMMEDIATELY to restore my telemetry core, or our defensive grid will collapse permanently!\n\nRestore ECHO Connection: restore-echo-link.net/reconnect\n\nHurry! We have less than 45 seconds!`,
         answer: 'phishing',
-        attackType: 'Ghost Protocol: Synthetic AI Partner Impersonation',
+        attackType: 'Ghost Protocol: Synthetic AI Companion Impersonation',
         headers: {
           spf: 'FAIL',
           dkim: 'NONE',
           dmarc: 'FAIL',
-          originIp: '194.26.29.200 (The Shoal Main Server)',
-          returnPath: 'shoal-master@ccdu-cybercity.net'
+          originIp: '194.26.29.200 (The Shoal Main C2)',
+          returnPath: 'phantom-c2@cyberoffice-defense.net'
         },
         links: [
-          { text: 'restore-echo-link.net/reconnect', destination: 'https://restore-echo-link.net/payload-deploy', isSuspicious: true }
+          { text: 'restore-echo-link.net/reconnect', destination: 'https://restore-echo-link.net/trojan-deploy', isSuspicious: true }
         ],
         attachment: null,
         flags: [
-          'PHANTOM\'s ultimate deception: impersonating your trusted companion ECHO',
-          'ECHO\'s real domain is ccdu.cybercity.gov, NOT "ccdu-cybercity.net"',
-          '"30 seconds left", "severed forever" — extreme manufactured panic designed to trigger reflex clicking',
-          'ECHO warned you: they would never message you through an unverified third-party domain'
+          'PHANTOM\'s ultimate psychological deception: impersonating your trusted companion ECHO',
+          'ECHO\'s real communication domain is strictly cyberoffice-corp.com, NOT "cyberoffice-defense.net"',
+          'Extreme urgency ("45 seconds", "collapse permanently") engineered to trigger instinctive clicking',
+          'ECHO warned you: authentic partners never demand emergency resets through unverified third-party domains'
         ]
       },
       {
         id: 'c5_e5',
-        from: 'cyber-telemetry@ccdu.cybercity.gov',
-        subject: 'PHANTOM Botnet Node 04 Neutralized — Final Confirmation',
-        body: `Agent Tyler,\n\nTelemetry confirms the upstream C2 cluster in Sector 6 has ceased packet transmission. All city-wide authentication beacons report normal parameters.\n\nProceed to CCDU Command Hub for final debrief with Director Kovacs.\n\n— ECHO Core & CCDU Operations`,
+        type: 'email',
+        from: 'director.kovacs@cyberoffice-corp.com',
+        subject: 'MISSION COMPLETE: CyberOffice Social Engineering Defenses Secured',
+        body: `Detective Tyler,\n\nTelemetry confirms that all 6 social engineering attack sectors have been neutralized across the building. PHANTOM\'s DEEP HOOK syndicates have lost their foothold.\n\nPlease report to the Executive Command Suite for final debriefing.\n\nOutstanding work,\nDirector Kovacs`,
         answer: 'safe',
-        attackType: 'Legitimate Victory Debrief Notice',
+        attackType: 'Legitimate Victory Debriefing Notice',
         headers: {
-          spf: 'PASS (ccdu.cybercity.gov)',
+          spf: 'PASS (cyberoffice-corp.com)',
           dkim: 'PASS',
           dmarc: 'PASS',
-          originIp: '10.241.0.100',
-          returnPath: 'cyber-telemetry@ccdu.cybercity.gov'
+          originIp: '10.240.0.1 (Director\'s Verified Terminal)',
+          returnPath: 'director.kovacs@cyberoffice-corp.com'
         },
         links: [],
         attachment: null,
         flags: [
-          'Official verified ccdu.cybercity.gov cryptographic credentials',
-          'Accurately reflects the tactical state of the network',
-          'No panic, zero requests for credentials or payments',
-          'Official debrief communication'
+          'Official verified cryptographic transmission from Director Kovacs',
+          'Accurately reflects the tactical state of the organization',
+          'Zero requests for payments, gift cards, or credentials',
+          'Official mission victory communication'
         ]
       }
     ]

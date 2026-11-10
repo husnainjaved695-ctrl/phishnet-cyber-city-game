@@ -1,10 +1,12 @@
-// Fully synthesized sound design using the raw Web Audio API.
-// No .mp3/.wav assets required — 100% generative audio, instantly runnable offline.
-// Scenario-based audio: each game event has a distinct sonic identity.
+// CYBEROFFICE: Synthesized Cyber-Noir Audio & Background Music Engine
+// Fully generative Web Audio API music sequencer and SFX
+// 100% offline, zero external audio assets required.
 
 let ctx = null
-let ambientNodes = null
+let musicSequencer = null
 let muted = false
+let musicVolume = 0.35
+let currentTrack = 'cyber_noir' // cyber_noir | neon_pulse | matrix_lockdown
 
 function getCtx() {
   if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)()
@@ -22,7 +24,7 @@ function tone({ freq = 440, type = 'sine', dur = 0.15, vol = 0.18, delay = 0, gl
   osc.frequency.setValueAtTime(freq, t0)
   if (glideTo) osc.frequency.exponentialRampToValueAtTime(glideTo, t0 + dur)
   gain.gain.setValueAtTime(0.0001, t0)
-  gain.gain.exponentialRampToValueAtTime(vol, t0 + attack)
+  gain.gain.exponentialRampToValueAtTime(vol * (musicVolume / 0.35), t0 + attack)
   const rel = release ?? dur
   gain.gain.exponentialRampToValueAtTime(0.0001, t0 + rel)
   osc.connect(gain).connect(c.destination)
@@ -44,40 +46,209 @@ function noiseBurst({ dur = 0.2, vol = 0.15, delay = 0, filterFreq = 1200, filte
   filt.type = filterType
   filt.frequency.value = filterFreq
   const gain = c.createGain()
-  gain.gain.setValueAtTime(vol, t0)
+  gain.gain.setValueAtTime(vol * (musicVolume / 0.35), t0)
   gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur)
   src.connect(filt).connect(gain).connect(c.destination)
   src.start(t0)
 }
 
-function reverb(inputNode, duration = 0.4, wet = 0.3) {
-  const c = getCtx()
-  const len = Math.floor(c.sampleRate * duration)
-  const buf = c.createBuffer(2, len, c.sampleRate)
-  for (let ch = 0; ch < 2; ch++) {
-    const d = buf.getChannelData(ch)
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2)
+// -------------------------------------------------------------
+// PROCEDURAL CYBERPUNK BACKGROUND MUSIC ENGINE
+// 16-step rhythmic bassline, arpeggios, kick, and cyber atmosphere
+// -------------------------------------------------------------
+class CyberMusicEngine {
+  constructor() {
+    this.timerId = null
+    this.step = 0
+    this.tempo = 112 // BPM
+    this.isPlaying = false
+    this.masterGain = null
+
+    // Track sound palettes
+    this.tracks = {
+      cyber_noir: {
+        tempo: 108,
+        bassScale: [55, 55, 65.41, 73.42, 82.41, 55, 65.41, 73.42], // A1, C2, D2, E2
+        arpScale: [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33], // Am pentatonic
+        kickFreq: 120,
+        filterFreq: 1100
+      },
+      neon_pulse: {
+        tempo: 122,
+        bassScale: [65.41, 65.41, 77.78, 87.31, 98, 65.41, 77.78, 98], // C2, Eb2, F2, G2
+        arpScale: [261.63, 311.13, 349.23, 392, 466.16, 523.25, 622.25], // Cm pentatonic
+        kickFreq: 140,
+        filterFreq: 1600
+      },
+      matrix_lockdown: {
+        tempo: 116,
+        bassScale: [49, 49, 58.27, 65.41, 73.42, 49, 58.27, 73.42], // B0, D1, E1, F#1
+        arpScale: [196, 233.08, 261.63, 293.66, 349.23, 392, 466.16], // Bm pentatonic
+        kickFreq: 110,
+        filterFreq: 900
+      }
+    }
   }
-  const conv = c.createConvolver()
-  conv.buffer = buf
-  const wetGain = c.createGain()
-  wetGain.gain.value = wet
-  inputNode.connect(conv)
-  conv.connect(wetGain)
-  wetGain.connect(c.destination)
+
+  start() {
+    if (this.isPlaying) return
+    const c = getCtx()
+    this.masterGain = c.createGain()
+    this.masterGain.gain.setValueAtTime(muted ? 0.0001 : musicVolume * 0.45, c.currentTime)
+    this.masterGain.connect(c.destination)
+    this.isPlaying = true
+    this.step = 0
+    this._scheduleNextStep()
+  }
+
+  stop() {
+    if (!this.isPlaying) return
+    this.isPlaying = false
+    if (this.timerId) {
+      clearTimeout(this.timerId)
+      this.timerId = null
+    }
+    if (this.masterGain) {
+      try {
+        this.masterGain.gain.setValueAtTime(0.0001, getCtx().currentTime)
+      } catch (e) {}
+    }
+  }
+
+  setVolume(vol) {
+    musicVolume = Math.max(0, Math.min(1, vol))
+    if (this.masterGain && !muted) {
+      this.masterGain.gain.setValueAtTime(musicVolume * 0.45, getCtx().currentTime)
+    }
+  }
+
+  setTrack(trackKey) {
+    if (this.tracks[trackKey]) {
+      currentTrack = trackKey
+    }
+  }
+
+  _scheduleNextStep() {
+    if (!this.isPlaying) return
+    const c = getCtx()
+    const track = this.tracks[currentTrack] || this.tracks.cyber_noir
+    const stepDuration = 60 / track.tempo / 4 // 16th note in seconds
+
+    if (!muted) {
+      this._playStep(this.step, track, c)
+    }
+
+    this.step = (this.step + 1) % 16
+    this.timerId = setTimeout(() => this._scheduleNextStep(), stepDuration * 1000)
+  }
+
+  _playStep(step, track, c) {
+    const t = c.currentTime
+
+    // 1. Electronic Cyber Kick (on beats 0, 4, 8, 12 - four-on-the-floor)
+    if (step % 4 === 0) {
+      const kickOsc = c.createOscillator()
+      const kickGain = c.createGain()
+      kickOsc.type = 'sine'
+      kickOsc.frequency.setValueAtTime(track.kickFreq, t)
+      kickOsc.frequency.exponentialRampToValueAtTime(32, t + 0.14)
+      kickGain.gain.setValueAtTime(0.35, t)
+      kickGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.15)
+      kickOsc.connect(kickGain).connect(this.masterGain)
+      kickOsc.start(t)
+      kickOsc.stop(t + 0.16)
+    }
+
+    // 2. Cyber Snare / Clap (on beats 4 and 12)
+    if (step === 4 || step === 12) {
+      const snareNoise = c.createBuffer(1, Math.floor(c.sampleRate * 0.12), c.sampleRate)
+      const data = snareNoise.getChannelData(0)
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length)
+      const src = c.createBufferSource()
+      src.buffer = snareNoise
+      const filt = c.createBiquadFilter()
+      filt.type = 'bandpass'
+      filt.frequency.value = 1600
+      filt.Q.value = 2
+      const gain = c.createGain()
+      gain.gain.setValueAtTime(0.2, t)
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.12)
+      src.connect(filt).connect(gain).connect(this.masterGain)
+      src.start(t)
+    }
+
+    // 3. Crisp Cyber Hi-Hat (on offbeats and 16ths)
+    if (step % 2 === 0) {
+      const hatLen = step % 4 === 2 ? 0.06 : 0.03
+      const hatBuf = c.createBuffer(1, Math.floor(c.sampleRate * hatLen), c.sampleRate)
+      const data = hatBuf.getChannelData(0)
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length)
+      const src = c.createBufferSource()
+      src.buffer = hatBuf
+      const filt = c.createBiquadFilter()
+      filt.type = 'highpass'
+      filt.frequency.value = 7500
+      const gain = c.createGain()
+      gain.gain.setValueAtTime(0.06, t)
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + hatLen)
+      src.connect(filt).connect(gain).connect(this.masterGain)
+      src.start(t)
+    }
+
+    // 4. Pulsing Cyber Bassline (rolling 16th notes with octave jumps)
+    if (step % 2 === 0 || step === 3 || step === 7 || step === 11 || step === 15) {
+      const bassIdx = Math.floor(step / 2) % track.bassScale.length
+      const baseFreq = track.bassScale[bassIdx]
+      const freq = (step === 7 || step === 15) ? baseFreq * 2 : baseFreq
+      const bassOsc = c.createOscillator()
+      const bassGain = c.createGain()
+      const bassFilt = c.createBiquadFilter()
+      bassOsc.type = 'sawtooth'
+      bassOsc.frequency.setValueAtTime(freq, t)
+      bassFilt.type = 'lowpass'
+      bassFilt.frequency.setValueAtTime(380, t)
+      bassFilt.frequency.exponentialRampToValueAtTime(140, t + 0.12)
+      bassGain.gain.setValueAtTime(0.22, t)
+      bassGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14)
+      bassOsc.connect(bassFilt).connect(bassGain).connect(this.masterGain)
+      bassOsc.start(t)
+      bassOsc.stop(t + 0.15)
+    }
+
+    // 5. Shimmering Cyber Arpeggio Lead (futuristic synth plucked notes)
+    if (step % 2 === 1 || step === 0 || step === 6 || step === 10) {
+      const arpNotes = track.arpScale
+      const noteIdx = (step * 3 + Math.floor(step / 4)) % arpNotes.length
+      const freq = arpNotes[noteIdx]
+      const arpOsc = c.createOscillator()
+      const arpGain = c.createGain()
+      const arpFilt = c.createBiquadFilter()
+      arpOsc.type = 'square'
+      arpOsc.frequency.setValueAtTime(freq, t)
+      arpFilt.type = 'bandpass'
+      arpFilt.frequency.setValueAtTime(track.filterFreq, t)
+      arpFilt.Q.value = 3
+      arpGain.gain.setValueAtTime(0.07, t)
+      arpGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18)
+      arpOsc.connect(arpFilt).connect(arpGain).connect(this.masterGain)
+      arpOsc.start(t)
+      arpOsc.stop(t + 0.2)
+    }
+  }
 }
+
+musicSequencer = new CyberMusicEngine()
 
 export const audio = {
   // --- UI micro-sounds ---
   click() { tone({ freq: 740, type: 'square', dur: 0.05, vol: 0.1 }) },
   hover() { tone({ freq: 1100, type: 'sine', dur: 0.03, vol: 0.04 }) },
 
-  // --- Correct / wrong answers ---
+  // --- Answers & Verdicts ---
   correct() {
     tone({ freq: 523.25, type: 'triangle', dur: 0.12, vol: 0.16 })
     tone({ freq: 659.25, type: 'triangle', dur: 0.14, vol: 0.15, delay: 0.08 })
     tone({ freq: 783.99, type: 'triangle', dur: 0.22, vol: 0.16, delay: 0.16 })
-    // "THREAT NEUTRALIZED" radio beep pattern
     tone({ freq: 1200, type: 'square', dur: 0.04, vol: 0.07, delay: 0.42 })
     tone({ freq: 1200, type: 'square', dur: 0.04, vol: 0.07, delay: 0.48 })
   },
@@ -90,12 +261,11 @@ export const audio = {
     noiseBurst({ dur: 0.12, vol: 0.08, filterFreq: 400, delay: 0.1 })
   },
 
-  // --- Level transitions ---
+  // --- Level & Game Progression ---
   levelUp() {
     ;[523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
       tone({ freq: f, type: 'triangle', dur: 0.25, vol: 0.17, delay: i * 0.11 })
     )
-    // Fanfare tail
     tone({ freq: 1046.5, type: 'sine', dur: 0.4, vol: 0.1, delay: 0.5 })
   },
   achievement() {
@@ -109,26 +279,31 @@ export const audio = {
     noiseBurst({ dur: 0.5, vol: 0.08, filterFreq: 300, delay: 0.6 })
   },
 
-  // --- Villain effects ---
-  glitch() {
-    for (let i = 0; i < 4; i++) {
-      tone({ freq: 200 + Math.random() * 500, type: 'square', dur: 0.04, vol: 0.06, delay: i * 0.05 })
-    }
+  // --- Social Engineering Specific Sounds ---
+  vishingRing() {
+    // Telephone dial tone & ring
+    tone({ freq: 440, type: 'sine', dur: 0.4, vol: 0.12 })
+    tone({ freq: 480, type: 'sine', dur: 0.4, vol: 0.12 })
+    tone({ freq: 440, type: 'sine', dur: 0.4, vol: 0.12, delay: 0.6 })
+    tone({ freq: 480, type: 'sine', dur: 0.4, vol: 0.12, delay: 0.6 })
   },
-  villainReveal() {
-    // Deep, dissonant chord stab + glitch burst
-    tone({ freq: 55, type: 'sawtooth', dur: 0.6, vol: 0.15 })
-    tone({ freq: 58, type: 'sawtooth', dur: 0.6, vol: 0.12 })
-    tone({ freq: 110, type: 'square', dur: 0.15, vol: 0.08 })
-    noiseBurst({ dur: 0.35, vol: 0.12, filterFreq: 600 })
-    for (let i = 0; i < 5; i++) {
-      tone({ freq: 300 + Math.random() * 400, type: 'square', dur: 0.03, vol: 0.05, delay: 0.1 + i * 0.04 })
-    }
+  badgeScan() {
+    // RFID Security badge swipe beep
+    tone({ freq: 1800, type: 'sine', dur: 0.08, vol: 0.15 })
+    tone({ freq: 2400, type: 'sine', dur: 0.12, vol: 0.12, delay: 0.08 })
+  },
+  usbInsert() {
+    // USB device connection chime
+    tone({ freq: 587.33, type: 'triangle', dur: 0.1, vol: 0.14 })
+    tone({ freq: 880, type: 'triangle', dur: 0.15, vol: 0.14, delay: 0.1 })
+  },
+  newEmail() {
+    tone({ freq: 600, type: 'sine', dur: 0.08, vol: 0.08 })
+    tone({ freq: 900, type: 'sine', dur: 0.14, vol: 0.1, delay: 0.07 })
   },
 
-  // --- Story / narrative sounds ---
+  // --- Story Narrative Audio ---
   incomingTransmission() {
-    // Military radio-style incoming signal
     tone({ freq: 900, type: 'square', dur: 0.06, vol: 0.1 })
     tone({ freq: 900, type: 'square', dur: 0.06, vol: 0.1, delay: 0.09 })
     tone({ freq: 1200, type: 'square', dur: 0.18, vol: 0.12, delay: 0.18 })
@@ -136,14 +311,12 @@ export const audio = {
     tone({ freq: 440, type: 'sine', dur: 0.5, vol: 0.04, delay: 0.4 })
   },
   briefing() {
-    // Authoritative low tone + sweep
     tone({ freq: 220, type: 'triangle', dur: 0.3, vol: 0.12 })
     tone({ freq: 440, type: 'sine', dur: 0.08, vol: 0.1, delay: 0.32 })
     tone({ freq: 550, type: 'sine', dur: 0.08, vol: 0.1, delay: 0.42 })
     tone({ freq: 660, type: 'sine', dur: 0.2, vol: 0.12, delay: 0.52 })
   },
   echoOnline() {
-    // ECHO AI "power on" — ascending harmonics + warmth
     const freqs = [220, 330, 440, 550, 660, 880]
     freqs.forEach((f, i) =>
       tone({ freq: f, type: 'sine', dur: 0.2, vol: 0.1 - i * 0.01, delay: i * 0.06 })
@@ -152,113 +325,53 @@ export const audio = {
     noiseBurst({ dur: 0.1, vol: 0.05, filterFreq: 8000, delay: 0.5 })
   },
   alarmPulse() {
-    // Threat board alert — urgent radar-style pulse
     for (let i = 0; i < 3; i++) {
       tone({ freq: 880, type: 'square', dur: 0.08, vol: 0.14, delay: i * 0.22 })
       tone({ freq: 440, type: 'sawtooth', dur: 0.06, vol: 0.08, delay: i * 0.22 + 0.09 })
     }
   },
-
-  // --- World map / radar ---
-  radarPing() {
-    // Single clean ping for attack dot appearance
-    tone({ freq: 1760, type: 'sine', dur: 0.3, vol: 0.08, glideTo: 880, attack: 0.005 })
-  },
-  attackAlert() {
-    // Multiple pings — city under attack notification
-    tone({ freq: 1200, type: 'square', dur: 0.05, vol: 0.09 })
-    tone({ freq: 900, type: 'square', dur: 0.05, vol: 0.07, delay: 0.08 })
-    tone({ freq: 1200, type: 'square', dur: 0.05, vol: 0.09, delay: 0.16 })
+  villainReveal() {
+    tone({ freq: 55, type: 'sawtooth', dur: 0.6, vol: 0.15 })
+    tone({ freq: 58, type: 'sawtooth', dur: 0.6, vol: 0.12 })
+    tone({ freq: 110, type: 'square', dur: 0.15, vol: 0.08 })
+    noiseBurst({ dur: 0.35, vol: 0.12, filterFreq: 600 })
   },
 
-  // --- Case/email events ---
-  newEmail() {
-    // Incoming signal chime — military radio style
-    tone({ freq: 1400, type: 'square', dur: 0.04, vol: 0.09 })
-    tone({ freq: 1800, type: 'square', dur: 0.08, vol: 0.1, delay: 0.05 })
-    tone({ freq: 1400, type: 'sine', dur: 0.2, vol: 0.07, delay: 0.14 })
+  // --- Background Cyber Music Controls ---
+  startMusic() {
+    musicSequencer.start()
   },
-  scanStart() {
-    // Scanning sweep sound
-    tone({ freq: 200, type: 'sine', dur: 1.0, vol: 0.04, glideTo: 1000 })
-    noiseBurst({ dur: 0.08, vol: 0.04, filterFreq: 2000 })
+  stopMusic() {
+    musicSequencer.stop()
   },
-  breachKlaxon() {
-    // Deep alarm for wrong answer / breach
-    tone({ freq: 220, type: 'sawtooth', dur: 0.4, vol: 0.15, glideTo: 160 })
-    tone({ freq: 260, type: 'sawtooth', dur: 0.4, vol: 0.12, glideTo: 200, delay: 0.05 })
-    noiseBurst({ dur: 0.25, vol: 0.1, filterFreq: 500 })
-    for (let i = 0; i < 3; i++) {
-      tone({ freq: 440, type: 'square', dur: 0.06, vol: 0.08, delay: 0.5 + i * 0.12 })
-    }
+  setMusicVolume(vol) {
+    musicSequencer.setVolume(vol)
   },
-  threatNeutralized() {
-    // Satisfying confirmation chord
-    tone({ freq: 523.25, type: 'triangle', dur: 0.18, vol: 0.14 })
-    tone({ freq: 659.25, type: 'triangle', dur: 0.22, vol: 0.14, delay: 0.1 })
-    tone({ freq: 987.77, type: 'triangle', dur: 0.3, vol: 0.15, delay: 0.2 })
-    tone({ freq: 1046.5, type: 'sine', dur: 0.35, vol: 0.1, delay: 0.32 })
+  setTrack(trackKey) {
+    musicSequencer.setTrack(trackKey)
   },
-  missionComplete() {
-    // Full fanfare — ascending triumphant sequence
-    const notes = [523.25, 659.25, 783.99, 659.25, 783.99, 1046.5]
-    notes.forEach((f, i) =>
-      tone({ freq: f, type: 'triangle', dur: 0.3, vol: 0.18, delay: i * 0.14 })
-    )
-    tone({ freq: 1046.5, type: 'sine', dur: 0.8, vol: 0.12, delay: notes.length * 0.14 })
-  },
-
-  // --- Ambient backgrounds ---
-  startAmbient() {
-    if (muted || ambientNodes) return
-    const c = getCtx()
-    // Layer 1: dark sub-bass drone
-    const osc1 = c.createOscillator()
-    osc1.type = 'sine'
-    osc1.frequency.value = 40
-    // Layer 2: beating tone for tension
-    const osc2 = c.createOscillator()
-    osc2.type = 'sine'
-    osc2.frequency.value = 40.3
-    // Layer 3: high shimmer
-    const osc3 = c.createOscillator()
-    osc3.type = 'sine'
-    osc3.frequency.value = 880
-    const gain1 = c.createGain()
-    gain1.gain.value = 0.025
-    const gain2 = c.createGain()
-    gain2.gain.value = 0.015
-    const gain3 = c.createGain()
-    gain3.gain.value = 0.004
-    // Slow shimmer LFO
-    const lfo = c.createOscillator()
-    lfo.type = 'sine'
-    lfo.frequency.value = 0.2
-    const lfoGain = c.createGain()
-    lfoGain.gain.value = 0.003
-    lfo.connect(lfoGain).connect(gain3.gain)
-    osc1.connect(gain1).connect(c.destination)
-    osc2.connect(gain2).connect(c.destination)
-    osc3.connect(gain3).connect(c.destination)
-    osc1.start(); osc2.start(); osc3.start(); lfo.start()
-    ambientNodes = { osc1, osc2, osc3, gain1, gain2, gain3, lfo }
-  },
-  stopAmbient() {
-    if (ambientNodes) {
-      try {
-        ambientNodes.osc1.stop()
-        ambientNodes.osc2.stop()
-        ambientNodes.osc3.stop()
-        ambientNodes.lfo.stop()
-      } catch (e) { /* already stopped */ }
-      ambientNodes = null
-    }
+  getCurrentTrack() {
+    return currentTrack
   },
   toggleMute() {
     muted = !muted
-    if (muted) this.stopAmbient()
-    else this.startAmbient()
+    if (muted) {
+      if (musicSequencer.masterGain) {
+        musicSequencer.masterGain.gain.setValueAtTime(0.0001, getCtx().currentTime)
+      }
+    } else {
+      musicSequencer.start()
+      if (musicSequencer.masterGain) {
+        musicSequencer.masterGain.gain.setValueAtTime(musicVolume * 0.45, getCtx().currentTime)
+      }
+    }
     return muted
   },
-  isMuted() { return muted }
+  isMuted() { return muted },
+  startAmbient() {
+    this.startMusic()
+  },
+  stopAmbient() {
+    this.stopMusic()
+  }
 }

@@ -1,68 +1,60 @@
-# PHISHNET: Cyber City Protocol // FYP Edition
+# CYBEROFFICE: Social Engineering Awareness Training Game // FYP Edition
 
-A visual novel cyber crime investigation game inspired by modern 2D graphic point-and-click adventure games (like *Summertime Saga*), tailored 100% for a clean, academic, PG-rated cybersecurity education Final Year Project (FYP).
+An educational visual novel & point-and-click cybersecurity training game designed to teach employees, students, and professionals how to detect and counter modern **Social Engineering Attacks**.
+
+Inspired by the character art and point-and-click presentation of modern 2D adventure games (like *Summertime Saga*), tailored **100% for an academic, professional, and PG-rated** Final Year Project (FYP).
 
 Built with **React 18**, **Vite**, and procedural SVG/Vector graphics — running completely offline without external image or audio files.
 
 ---
 
-## 🌟 Key Features & Systems
+## 🌟 General Social Engineering Curriculum (6 Modules)
 
-### 1. Visual Novel & Point-and-Click Presentation
-- **Illustrated Vector Character Busts**:
-  - **ECHO**: Holographic AI companion with dynamic emotional reaction states (`neutral`, `analyzing`, `alert`, `proud`, `victory`).
-  - **Director Kovacs**: Veteran CCDU Chief with cybernetic optic implant and trench coat.
-  - **Agent Tyler**: Player character with tactical CCDU badge and cyber earpiece.
-  - **PHANTOM**: Syndicate mastermind with digital glitch mask and hooded cowl.
-  - **Victim & Witness Sprites**: Marcus Reed (CFO), Dr. Cheryl Lin (Hospital Admin), Kiran Patel (University Dev).
-- **Summertime Saga Style Dialogue Interface**:
-  - Thematic character nameplate with role designation and custom accent glow.
-  - Typewriter animation with skip controls.
-  - Dual-speaker character stage supporting multi-character conversations.
-- **Illustrated Scenic Environments**:
-  - CCDU Operations Command Hub (panoramic neon skyline, 3D holographic city grid, live threat telemetry).
-  - Cyber City District Map with river, glowing highways, and sector borders.
-  - Digital Forensics Investigation Lab with server racks and packet sniffers.
-  - Sector-specific locations (Corporate Tower, University Campus, Hospital Core).
+CYBEROFFICE moves beyond email phishing to cover the full spectrum of psychological manipulation:
 
-### 2. Interactive In-Game "CyberDeck" Smartphone
-- Accessible at any time via the top HUD or by pressing `P` / `D` on your keyboard.
-- **Interactive Apps**:
-  - 💬 **CCDU Comms**: Direct chat threads with ECHO, Director Kovacs, and Informant "Zero-Day".
-  - 📧 **Active Cases**: Jump directly into intercepted cases.
-  - 🔬 **Forensics Toolkit**: Real-time URL reputation scanner and domain verification tester.
-  - 📚 **Cyberpedia**: In-game cybersecurity threat encyclopedia detailing forensic tells for all attack vectors.
-  - 🗺️ **District Radar**: Sector fast travel.
-  - 🎖️ **Dossier & Badges**: Agent credentials, XP level, and unlocked commendation badges.
-
-### 3. Interactive Point-and-Click District Map
-- Six interactive sector pins across the Cyber City metropolitan map.
-- Live radar pings on active breach sectors.
-- Detailed hover tooltips showing threat level (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`), intel briefs, and direct deployment buttons.
-
-### 4. Interactive Forensic Investigation Toolkit (On Every Case)
-Instead of static text, players have real investigative tools:
-- ✉️ **Intercepted Message**: Inspect email subject, sender, and embedded links.
-- 🔍 **Cryptographic Headers**: Inspect raw RFC 5322 telemetry — SPF (`PASS` vs `FAIL`), DKIM cryptographic signatures, DMARC policy alignment, Origin IP, and Return-Path.
-- 🔗 **URL Sandbox**: Detonates hyperlinked anchor text to reveal true underlying target URLs and redirect chains.
-- 🧪 **Sandbox X-Ray**: Automated VM detonation of attachments (`.zip`, `.docm`, `.png`, `.pdf`) showing heuristic scan results.
+1. **Module 1: PHISHING & SMISHING (Digital Messaging Attacks)**
+   - Typosquatted corporate domains, fake account suspension countdowns, SMS banking smishing lures, delivery card harvesting.
+2. **Module 2: VISHING & AI DEEPFAKE CALLS (Voice Social Engineering)**
+   - Telephone pretexting: Fake IT Help Desk demanding MFA one-time codes, generative AI voice clones of executive leadership, automated IVR bank dialers.
+3. **Module 3: BAITING & WEAPONIZED USB DROPS (Physical / Curiosity Traps)**
+   - "Executive Salary List" USB flash drives dropped in breakrooms/parking lots, BadUSB keystroke injectors, elevator flyers with malicious wellness app QR codes.
+4. **Module 4: PRETEXTING & EXECUTIVE FRAUD (Fabricated Personas & BEC)**
+   - Fake regulatory compliance auditors demanding employee SSNs, Business Email Compromise (CEO Gift Card Fraud), rogue HVAC contractors demanding unescorted server room access.
+5. **Module 5: TAILGATING & PHYSICAL INTRUSION (Perimeter Security)**
+   - Piggybacking through RFID security doors under the pretext of holding heavy catering boxes, "I forgot my badge" excuses, dumpster diving outside HR printing rooms.
+6. **Module 6: SUPPLY CHAIN & WATERING HOLE (Ecosystem Compromise)**
+   - Vendor IBAN bank wire swap on ongoing invoices, Adversary-in-the-Middle (AiTM) reverse proxy session hijacking, synthetic AI companion impersonation.
 
 ---
 
-## 🛡️ 6 Modern Cyber Attack Vectors (Curriculum)
+## 🎵 Generative Cyberpunk Soundtrack Engine
 
-1. **Chapter 1: ROOKIE INBOX** — *Mass Phishing & Urgency Traps*
-   - Advance fee lottery fraud, account suspension intimidation, delivery fee harvesting.
-2. **Chapter 2: THE IMPERSONATORS** — *Typosquatting & Brand Cloning*
-   - Mismatched domain letters (e.g. `microsft.com`), ZIP archive malware droppers, external IT helpdesks.
-3. **Chapter 3: SPEAR & WHALE** — *Targeted Infiltration & BEC*
-   - Business Email Compromise, CEO gift card fraud, weaponized Word document macros (`.docm`).
-4. **Chapter 4: QUISHING & SMISHING (New Attack Vector)** — *Mobile Threats & QR Traps*
-   - QR code phishing bypassing text filters, SMS banking alerts, MFA push fatigue / bombing.
-5. **Chapter 5: SUPPLY CHAIN & INVOICE HIJACK (New Attack Vector)** — *Vendor Compromise*
-   - IBAN bank wire swap on legitimate vendor threads, illicit cloud OAuth consent grants, poisoned NPM packages.
-6. **Chapter 6: THE FINAL BAIT: GHOST PROTOCOL (New Attack Vector)** — *AiTM & Synthetic Impersonation*
-   - Adversary-in-the-Middle (AiTM) reverse proxies stealing session tokens, AI voice clone memos, PHANTOM impersonating ECHO.
+Features an offline, multi-track procedural electronic music synthesizer (Web Audio API):
+- **Cyber-Noir (108 BPM)**: Moody detective theme with 16th-note electro bass and plucked synth arpeggios.
+- **Neon Pulse (122 BPM)**: Driving synthwave beat with electronic kick and snare rhythm.
+- **Matrix Lockdown (116 BPM)**: High-tension sub-bass pulse and warning cadence.
+- Interactive soundtrack menu in the top HUD and CyberDeck.
+
+---
+
+## 📱 In-Game "CyberDeck" Smartphone
+
+Accessible at any time via the top HUD or by pressing **`P`** or **`D`**:
+- 💬 **Security Comms**: Direct chat threads with ECHO, Director Kovacs, and Informant *"Zero-Day"*.
+- 📁 **Active Incidents**: Direct case triage browser.
+- 🔬 **Forensics Toolkit**: Real-time URL and domain reputation scanner.
+- 📚 **Cyberpedia**: In-game social engineering threat encyclopedia detailing forensic tells for all attack vectors.
+- 🎵 **Soundtrack**: Track switcher and volume controls.
+- 🎖️ **Dossier & Badges**: Agent credentials, XP level, and commendations.
+
+---
+
+## 🔍 Forensic Investigation Toolkit (On Every Incident)
+
+- ✉️ **Intercept View / Voice Player**: Inspect emails, listen to telephone recordings with interactive audio waveforms, or inspect found physical media.
+- 🔍 **Protocol & Origin Headers**: Raw RFC 5322 telemetry — SPF, DKIM, DMARC, Origin IP, and VoIP SIP origin.
+- 🔗 **URL Sandbox**: Detonates hyperlinked anchor text to reveal true underlying target URLs.
+- 🧪 **Forensic X-Ray**: Automated VM detonation of attachments (`.zip`, `.docm`, `.exe`, `.png`, `.pdf`) and acoustic deepfake spectral checks.
 
 ---
 
@@ -72,15 +64,12 @@ Instead of static text, players have real investigative tools:
    ```bash
    npm run dev
    ```
-2. Open the URL Vite outputs in your browser:
-   ```
-   http://localhost:5173
-   ```
-3. Click anywhere to unlock audio, and begin your investigation!
+2. Open the URL Vite prints (usually `http://localhost:5173`) in your browser.
+3. Click anywhere to activate audio and the background cyber soundtrack!
 
 ---
 
 ## ⌨️ Controls & Shortcuts
-- `Left Click`: Advance dialogue, select forensic tools, make case verdicts.
-- `P` or `D`: Toggle the **CyberDeck** smartphone interface.
-- `M`: Toggle audio mute in the HUD.
+- `Left Click`: Advance dialogue, inspect tools, select verdicts.
+- `P` or `D`: Open / close the **CyberDeck** smartphone.
+- `M`: Toggle audio mute.

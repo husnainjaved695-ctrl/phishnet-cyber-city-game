@@ -1,86 +1,86 @@
-// The CyberDeck: Point-and-Click CyberPhone Interface
-// Summertime Saga Smartphone inspired mechanic tailored for Cyber Crime Investigation
+// The CyberDeck: In-Game CyberPhone Interface
+// Summertime Saga Smartphone inspired mechanic tailored for CYBEROFFICE Social Engineering Investigation
 
 import { useState } from 'react'
 import { audio } from '../game/audio.js'
 
 export const CYBERPEDIA_TOPICS = [
   {
-    id: 'rookie',
-    title: 'Mass Phishing & Urgency Traps',
-    badge: 'ATTACK TYPE 1',
+    id: 'phishing_smishing',
+    title: 'Phishing & Smishing (Digital Messages)',
+    badge: 'VECTOR 1',
     threat: 'LOW',
-    desc: 'High-volume spam blasting millions of inboxes with lottery claims, fake parcel deliveries, or account suspensions. Relies on fear or excitement to bypass rational caution.',
+    desc: 'Deceptive emails and SMS messages designed to create panic or excitement (fake invoices, account suspensions, parcel delivery fees) to harvest credentials or install malware.',
     tells: [
-      'Unsolicited prizes or lottery notifications you never entered.',
-      'Artificial countdowns (e.g., "Suspended in 24 hours").',
-      'Generic greetings like "Dear Customer" instead of your name.',
-      'Requests for payment via untraceable methods (gift cards, crypto).'
+      'Lookalike sender domains with typos (e.g., paypa1.com, microsft.com).',
+      'Artificial countdowns forcing hasty decisions (e.g., "Suspended in 24 hours").',
+      'Generic greetings instead of your verified employee name.',
+      'Demands for payment via non-traceable gift cards or external portals.'
     ]
   },
   {
-    id: 'typo',
-    title: 'Typosquatting & Lookalike Domains',
-    badge: 'ATTACK TYPE 2',
+    id: 'vishing',
+    title: 'Vishing & AI Deepfakes (Voice Calls)',
+    badge: 'VECTOR 2',
     threat: 'MEDIUM',
-    desc: 'Attackers register domains with minor spelling variations of famous brands (e.g., microsft.com, paypa1.com, amazon-security-support.net) to fool hurried eyes.',
+    desc: 'Telephone social engineering where attackers spoof caller IDs to impersonate IT support, banks, or executive leadership. May employ real-time generative AI voice clones.',
     tells: [
-      'Omitted letters, double letters, or swapped letters (e.g. "microsft").',
-      'Numbers substituting letters (e.g. "1" for "l", "0" for "o").',
-      'Added hyphenated words to real names (e.g. "netflix-billing-update.com").',
-      'Suspicious top-level domains (.biz, .xyz, .co instead of official .com).'
+      'Caller demands that you read back a 6-digit MFA one-time passcode over the phone.',
+      'Urgent requests claiming your VPN or account will be deactivated in 30 seconds.',
+      'Caller discourages phone callbacks through official company directories.',
+      'Deepfake audio artifacts: robotic inflection cadence, unnatural pauses, or background noise mismatch.'
     ]
   },
   {
-    id: 'spear',
-    title: 'Spear Phishing & BEC (Whaling)',
-    badge: 'ATTACK TYPE 3',
+    id: 'baiting',
+    title: 'Baiting & USB Drops (Physical Traps)',
+    badge: 'VECTOR 3',
     threat: 'HIGH',
-    desc: 'Targeted attacks using scraped intel (LinkedIn, conferences, company filings). Often impersonates the CEO or CFO requesting urgent confidential wire transfers or gift cards.',
+    desc: 'Leaving infected physical media (flash drives, QR flyer stickers, free software downloads) in public office areas like breakrooms, parking lots, and elevators to exploit human curiosity.',
     tells: [
-      'Requests for secrecy: "Keep this strictly between us".',
-      'Unreachable excuses: "I am about to board a flight, reply only via email".',
-      'Mismatched reply-to header vs display name.',
-      'Weaponized attachments with macros (.docm, .xlsm, .vbs).'
+      'Unattended USB flash drives with sensational labels like "Confidential Salaries" or "Layoff List".',
+      'Flyers in elevators promising free Starbucks cards or wellness perks via QR code scan.',
+      'Hardware programmed as BadUSB (Human Interface Device) that injects keystroke payloads in seconds.',
+      'Golden Rule: NEVER insert unknown found media into any computer!'
     ]
   },
   {
-    id: 'quishing',
-    title: 'Quishing (QR Codes) & Smishing',
-    badge: 'ATTACK TYPE 4',
+    id: 'pretexting',
+    title: 'Pretexting & BEC (Fabricated Personas)',
+    badge: 'VECTOR 4',
     threat: 'HIGH',
-    desc: 'Embedding malicious login links inside QR codes in emails to bypass corporate text filters, or sending urgent SMS messages spoofing bank or 2FA authenticators.',
+    desc: 'Inventing an elaborate persona (government auditor, external legal counsel, or CEO) to intimidate or persuade employees into disclosing confidential information or wiring funds.',
     tells: [
-      'Emails asking you to scan a QR code on your phone to "verify 2FA" or "read pay stub".',
-      'Bypasses desktop endpoint security by shifting the attack to unmanaged mobile devices.',
-      'SMS alerts claiming sudden bank freeze with bit.ly or tinyurl shortlinks.',
-      'Push bombing / MFA fatigue: dozens of 2FA authorization prompts sent at 3 AM.'
+      'Pretexts of regulatory audits demanding unredacted employee SSNs and payroll spreadsheets.',
+      'Business Email Compromise (BEC): CEO requesting urgent confidential gift cards before boarding a flight.',
+      'Severe threats of legal or financial penalties designed to bypass standard approvals.',
+      'Protocol mandate: Always perform out-of-band identity verification before releasing sensitive data.'
     ]
   },
   {
-    id: 'supply',
-    title: 'Supply Chain & Invoice Hijacking',
-    badge: 'ATTACK TYPE 5',
+    id: 'tailgating',
+    title: 'Tailgating & Piggybacking (Physical Doors)',
+    badge: 'VECTOR 5',
     threat: 'CRITICAL',
-    desc: 'Compromising a trusted vendor\'s email or open-source software dependency. The attacker inserts altered banking details (IBAN swap) into a legitimate ongoing invoice thread.',
+    desc: 'Following an authorized person through a secure badge-access door or turnstile without scanning valid credentials, often exploiting politeness or holding heavy objects.',
     tells: [
-      'Sudden change of vendor bank account details with an "auditing" excuse.',
-      'Altered banking details on a PDF with no phone out-of-band confirmation.',
-      'Third-party cloud OAuth apps requesting excessive permissions ("Read, write, send mail as user").',
-      'Fake NPM/PyPI packages with typosquatted package names containing postinstall droppers.'
+      'A person carrying coffee or heavy packages asking you to hold the RFID security door.',
+      'Strangers claiming "I forgot my badge on my desk" asking to slide in behind you.',
+      'Fake delivery or HVAC uniforms lacking official building visitor badges.',
+      'Compliance rule: "One Badge, One Entry" — never allow unbadged individuals to follow you through.'
     ]
   },
   {
-    id: 'aitm',
-    title: 'AiTM (Adversary-in-the-Middle) & AI Voice',
-    badge: 'ATTACK TYPE 6',
+    id: 'supply_chain',
+    title: 'Supply Chain & Watering Hole (Vendor Fraud)',
+    badge: 'VECTOR 6',
     threat: 'CRITICAL',
-    desc: 'Next-generation attacks using reverse proxies (Evilginx) to capture session authentication cookies in real-time, bypassing traditional SMS/Authenticator 2FA completely, paired with AI voice clones.',
+    desc: 'Targeting trusted third-party contractors and vendors. Attackers intercept invoice email threads to swap bank wire IBANs, or compromise websites office staff visit regularly.',
     tells: [
-      'Real Microsoft/Google login page displayed, but URL bar reveals proxy subdomain.',
-      '2FA prompt is real, but session cookies are harvested at the proxy server.',
-      'Urgent voicemail or audio attachment featuring synthetic clone of your supervisor\'s voice.',
-      'Attacker impersonating security internal staff or AI companions to issue "emergency restoration" links.'
+      'Sudden change of vendor bank account details with an "ongoing audit" pretext.',
+      'Beneficiary bank account located in a foreign jurisdiction unrelated to vendor headquarters.',
+      'Illicit OAuth consent apps requesting full "Read and send all emails" tenant permissions.',
+      'Mandatory secondary phone callback to the vendor\'s verified number before executing wire transfers.'
     ]
   }
 ]
@@ -92,11 +92,12 @@ export default function CyberDeck({
   onNavigateSector,
   onOpenInbox
 }) {
-  const [activeApp, setActiveApp] = useState('home') // home | messages | cyberpedia | forensics | dossier
+  const [activeApp, setActiveApp] = useState('home') // home | messages | cyberpedia | forensics | dossier | music
   const [activeChat, setActiveChat] = useState('echo')
-  const [activeTopic, setActiveTopic] = useState('rookie')
+  const [activeTopic, setActiveTopic] = useState('phishing_smishing')
   const [testUrl, setTestUrl] = useState('')
   const [scanResult, setScanResult] = useState(null)
+  const [bgMusicTrack, setBgMusicTrack] = useState('cyber_noir')
 
   if (!isOpen) return null
 
@@ -106,28 +107,36 @@ export default function CyberDeck({
 
     const lower = testUrl.toLowerCase()
     let isPhish = false
-    let reason = 'Domain matches legitimate verified registry.'
+    let reason = 'Domain matches legitimate corporate registry.'
 
     if (
       lower.includes('paypa1') ||
       lower.includes('microsft') ||
       lower.includes('netflix-billing') ||
       lower.includes('restore-echo') ||
+      lower.includes('sec-regulations') ||
+      lower.includes('chase-mobile-sec') ||
       lower.includes('.xyz') ||
       lower.includes('.biz') ||
       lower.includes('verify-now') ||
       lower.includes('-security-')
     ) {
       isPhish = true
-      reason = 'THREAT DETECTED: Typo-squatted brand token or malicious credential harvester signature.'
+      reason = 'SOCIAL ENGINEERING DETECTED: Typo-squatted brand token or credential harvest endpoint signature.'
     }
 
     setScanResult({
       url: testUrl,
-      verdict: isPhish ? 'MALICIOUS / PHISHING' : 'PROBABLE SAFE',
+      verdict: isPhish ? 'MALICIOUS SOCIAL ENGINEERING' : 'PROBABLE SAFE',
       status: isPhish ? 'danger' : 'safe',
       reason
     })
+  }
+
+  function handleTrackSelect(tKey) {
+    audio.click()
+    setBgMusicTrack(tKey)
+    audio.setTrack(tKey)
   }
 
   return (
@@ -136,27 +145,28 @@ export default function CyberDeck({
         {/* Device Status Bar */}
         <div className="deck-status-bar">
           <div className="deck-status-left">
-            <span className="deck-carrier">CCDU-NET 5G</span>
-            <span className="deck-ip">10.241.0.88</span>
+            <span className="deck-carrier">CYBEROFFICE 5G</span>
+            <span className="deck-ip">10.240.0.88</span>
           </div>
           <div className="deck-status-center">
-            <span className="deck-clock">2041.11.06 · 18:42</span>
+            <span className="deck-clock">2041.11.10 · 21:30</span>
           </div>
           <div className="deck-status-right">
-            <span className="deck-battery">⚡ 94%</span>
+            <span className="deck-battery">⚡ 96%</span>
             <button className="deck-close-btn" onClick={onClose} title="Close CyberDeck">✕</button>
           </div>
         </div>
 
         {/* Screen Header */}
         <div className="deck-screen-header">
-          <div className="deck-device-title">CYBERDECK // V4-MKII</div>
+          <div className="deck-device-title">CYBEROFFICE DECK // V4.2</div>
           <div className="deck-breadcrumbs">
-            {activeApp === 'home' && 'HOME SCREEN'}
-            {activeApp === 'messages' && 'COMMS // SECURE CHANNELS'}
-            {activeApp === 'cyberpedia' && 'CYBERPEDIA // THREAT ENCYCLOPEDIA'}
-            {activeApp === 'forensics' && 'FORENSICS TOOLKIT'}
-            {activeApp === 'dossier' && 'AGENT DOSSIER & BADGES'}
+            {activeApp === 'home' && 'HOME // APPLICATION GRID'}
+            {activeApp === 'messages' && 'COMMS // SECURE INTELLIGENCE CHANNELS'}
+            {activeApp === 'cyberpedia' && 'CYBERPEDIA // SOCIAL ENGINEERING ENCYCLOPEDIA'}
+            {activeApp === 'forensics' && 'FORENSICS TOOLKIT // URL & PAYLOAD DETONATOR'}
+            {activeApp === 'music' && 'SOUNDTRACK // CYBERPUNK SYNTHWAVE AUDIO'}
+            {activeApp === 'dossier' && 'AGENT DOSSIER & SECURITY BADGES'}
           </div>
         </div>
 
@@ -176,8 +186,8 @@ export default function CyberDeck({
                   if (onOpenInbox) onOpenInbox()
                 }}
               >
-                <div className="app-icon-glyph">📧</div>
-                <div className="app-icon-label">Active Intercepts</div>
+                <div className="app-icon-glyph">📁</div>
+                <div className="app-icon-label">Active Incidents</div>
                 <span className="app-badge-pill">LIVE</span>
               </div>
 
@@ -189,19 +199,8 @@ export default function CyberDeck({
                 }}
               >
                 <div className="app-icon-glyph">💬</div>
-                <div className="app-icon-label">CCDU Comms</div>
+                <div className="app-icon-label">Security Comms</div>
                 <span className="app-badge-pill">3 NEW</span>
-              </div>
-
-              <div
-                className="deck-app-icon app-forensics"
-                onClick={() => {
-                  audio.click()
-                  setActiveApp('forensics')
-                }}
-              >
-                <div className="app-icon-glyph">🔬</div>
-                <div className="app-icon-label">Forensics Lab</div>
               </div>
 
               <div
@@ -216,15 +215,25 @@ export default function CyberDeck({
               </div>
 
               <div
-                className="deck-app-icon app-map"
+                className="deck-app-icon app-forensics"
                 onClick={() => {
                   audio.click()
-                  onClose()
-                  if (onNavigateSector) onNavigateSector('map')
+                  setActiveApp('forensics')
                 }}
               >
-                <div className="app-icon-glyph">🗺️</div>
-                <div className="app-icon-label">City Map</div>
+                <div className="app-icon-glyph">🔬</div>
+                <div className="app-icon-label">Forensics Lab</div>
+              </div>
+
+              <div
+                className="deck-app-icon app-music"
+                onClick={() => {
+                  audio.click()
+                  setActiveApp('music')
+                }}
+              >
+                <div className="app-icon-glyph">🎵</div>
+                <div className="app-icon-label">Cyber Soundtrack</div>
               </div>
 
               <div
@@ -236,6 +245,63 @@ export default function CyberDeck({
               >
                 <div className="app-icon-glyph">🎖️</div>
                 <div className="app-icon-label">Dossier & Badges</div>
+              </div>
+            </div>
+          )}
+
+          {/* CYBER SOUNDTRACK APP */}
+          {activeApp === 'music' && (
+            <div className="deck-music-app">
+              <div className="music-app-title">⚡ CYBERPUNK PROCEDURAL SOUNDTRACK</div>
+              <p className="music-app-desc">
+                Choose dynamic electronic background music tailored for cyber investigation:
+              </p>
+
+              <div className="music-tracks-list">
+                <div
+                  className={`track-card ${bgMusicTrack === 'cyber_noir' ? 'active' : ''}`}
+                  onClick={() => handleTrackSelect('cyber_noir')}
+                >
+                  <div className="track-icon">🕶️</div>
+                  <div className="track-info">
+                    <div className="t-name">Cyber-Noir (Detective Theme)</div>
+                    <div className="t-tempo">108 BPM · Moody synth arpeggios & deep electro bass</div>
+                  </div>
+                  {bgMusicTrack === 'cyber_noir' && <span className="track-playing-pill">PLAYING</span>}
+                </div>
+
+                <div
+                  className={`track-card ${bgMusicTrack === 'neon_pulse' ? 'active' : ''}`}
+                  onClick={() => handleTrackSelect('neon_pulse')}
+                >
+                  <div className="track-icon">🌆</div>
+                  <div className="track-info">
+                    <div className="t-name">Neon Pulse (Synthwave Beat)</div>
+                    <div className="t-tempo">122 BPM · Driving cyber kick & rhythmic pulse</div>
+                  </div>
+                  {bgMusicTrack === 'neon_pulse' && <span className="track-playing-pill">PLAYING</span>}
+                </div>
+
+                <div
+                  className={`track-card ${bgMusicTrack === 'matrix_lockdown' ? 'active' : ''}`}
+                  onClick={() => handleTrackSelect('matrix_lockdown')}
+                >
+                  <div className="track-icon">🚨</div>
+                  <div className="track-info">
+                    <div className="t-name">Matrix Lockdown (High Tension)</div>
+                    <div className="t-tempo">116 BPM · Sub-bass drone & alarm cadence</div>
+                  </div>
+                  {bgMusicTrack === 'matrix_lockdown' && <span className="track-playing-pill">PLAYING</span>}
+                </div>
+              </div>
+
+              <div className="music-vol-controls">
+                <button
+                  className="btn btn-secondary-vn btn-sm"
+                  onClick={() => audio.toggleMute()}
+                >
+                  {audio.isMuted() ? '🔊 Unmute Audio' : '🔇 Mute Audio'}
+                </button>
               </div>
             </div>
           )}
@@ -270,23 +336,16 @@ export default function CyberDeck({
                     <div className="chat-bubble incoming">
                       <div className="chat-sender">ECHO // AI PARTNER</div>
                       <div className="chat-text">
-                        "Agent, telemetry shows PHANTOM is rotating their spoofed certificates every 15 minutes. Remember: always inspect the Return-Path and examine the real link destinations before making your call."
+                        "Detective, we're seeing multi-channel social engineering across CYBEROFFICE. Attackers send a phishing email, and 5 minutes later follow up with a phone call claiming to be IT verifying the reset. Don't fall for multi-touch deception."
                       </div>
-                      <div className="chat-time">18:35 UTC</div>
+                      <div className="chat-time">21:20 UTC</div>
                     </div>
                     <div className="chat-bubble outgoing">
                       <div className="chat-sender">YOU (Agent Tyler)</div>
                       <div className="chat-text">
-                        "Understood. I noticed they've shifted toward Quishing (QR lures) in Sector 2. Text filters aren't flagging them."
+                        "Understood. Security guards also reported flash drives left in the 2nd floor breakroom. I have the hardware sandboxed."
                       </div>
-                      <div className="chat-time">18:37 UTC</div>
-                    </div>
-                    <div className="chat-bubble incoming">
-                      <div className="chat-sender">ECHO // AI PARTNER</div>
-                      <div className="chat-text">
-                        "Affirmative. When investigating QR lures, look at the underlying destination IP. Never scan unfamiliar QR codes with an unsegmented device."
-                      </div>
-                      <div className="chat-time">18:38 UTC</div>
+                      <div className="chat-time">21:22 UTC</div>
                     </div>
                   </div>
                 )}
@@ -296,16 +355,9 @@ export default function CyberDeck({
                     <div className="chat-bubble incoming">
                       <div className="chat-sender">DIRECTOR KOVACS // CCDU</div>
                       <div className="chat-text">
-                        "Tyler, good work on that Sector 1 sweep. But don't get complacent. Corporate District just reported an attempted $4M BEC wire fraud. The email had the CEO's signature down to the font."
+                        "Tyler, remind every employee on your floor: NO ONE enters secure doors without their own individual badge scan. If someone asks you to hold the door because their hands are full of catering boxes, direct them to reception. No exceptions."
                       </div>
-                      <div className="chat-time">18:20 UTC</div>
-                    </div>
-                    <div className="chat-bubble incoming">
-                      <div className="chat-sender">DIRECTOR KOVACS // CCDU</div>
-                      <div className="chat-text">
-                        "Remind our people: NO executive requests gift cards. NO wire transfers get released without an out-of-band voice confirmation. Stay on it."
-                      </div>
-                      <div className="chat-time">18:22 UTC</div>
+                      <div className="chat-time">21:10 UTC</div>
                     </div>
                   </div>
                 )}
@@ -313,11 +365,11 @@ export default function CyberDeck({
                 {activeChat === 'informant' && (
                   <div className="chat-thread">
                     <div className="chat-bubble incoming informant">
-                      <div className="chat-sender">ZERO-DAY // UNDERGROUND</div>
+                      <div className="chat-sender">ZERO-DAY // INFORMANT</div>
                       <div className="chat-text">
-                        "Word on Dark Web Alley: The Shoal is prepping an AiTM (Adversary-in-the-Middle) cluster. They aren't trying to steal passwords anymore — they're proxying the entire session to steal active session tokens. Tell your Director to enable FIDO2 hardware keys."
+                        "The Shoal is testing AI voice cloning models against your accounting department right now. They downloaded audio from your CEO's keynote in Singapore. Warn accounts payable: verbal confirmation on wires must be done via a known phone callback, not whatever number called them."
                       </div>
-                      <div className="chat-time">18:15 UTC</div>
+                      <div className="chat-time">20:55 UTC</div>
                     </div>
                   </div>
                 )}
@@ -328,20 +380,20 @@ export default function CyberDeck({
           {/* FORENSICS TOOLKIT APP */}
           {activeApp === 'forensics' && (
             <div className="deck-forensics-app">
-              <div className="forensics-title">🔗 LIVE URL REPUTATION & DOMAIN SCANNER</div>
+              <div className="forensics-title">🔗 URL & DOMAIN REPUTATION LOOKUP</div>
               <p className="forensics-intro">
-                Paste any suspect link or domain below to run our CCDU real-time cryptographic threat lookup:
+                Paste any suspect link or domain below to run our CYBEROFFICE threat verification lookup:
               </p>
               <div className="forensics-input-row">
                 <input
                   type="text"
-                  placeholder="e.g. https://microsft-security.com/login"
+                  placeholder="e.g. https://paypa1-security.com/verify"
                   value={testUrl}
                   onChange={(e) => setTestUrl(e.target.value)}
                   className="forensics-input"
                 />
                 <button className="btn btn-primary btn-sm" onClick={handleScanUrl}>
-                  SCAN URL
+                  SCAN DOMAIN
                 </button>
               </div>
 
@@ -354,11 +406,11 @@ export default function CyberDeck({
               )}
 
               <div className="forensics-quick-samples">
-                <div className="quick-label">Or test known threat signatures:</div>
+                <div className="quick-label">Test known attack tokens:</div>
                 <div className="quick-tags">
                   <span className="sample-tag" onClick={() => setTestUrl('paypa1-security.com/verify')}>paypa1-security.com</span>
-                  <span className="sample-tag" onClick={() => setTestUrl('github.com/settings/security')}>github.com</span>
-                  <span className="sample-tag" onClick={() => setTestUrl('netflix-billing-update.xyz')}>netflix-billing-update.xyz</span>
+                  <span className="sample-tag" onClick={() => setTestUrl('chase-mobile-sec.com/card')}>chase-mobile-sec.com</span>
+                  <span className="sample-tag" onClick={() => setTestUrl('sec-regulations-portal.org')}>sec-regulations.org</span>
                 </div>
               </div>
             </div>
@@ -391,7 +443,7 @@ export default function CyberDeck({
                       <h3 className="topic-name">{t.title}</h3>
                       <p className="topic-desc">{t.desc}</p>
                       <div className="topic-tells-box">
-                        <div className="tells-heading">KEY FORENSIC TELLS:</div>
+                        <div className="tells-heading">FORENSIC & PSYCHOLOGICAL TELLS:</div>
                         <ul>
                           {t.tells.map((tell, i) => (
                             <li key={i}>{tell}</li>
@@ -411,8 +463,8 @@ export default function CyberDeck({
               <div className="dossier-card">
                 <div className="dossier-badge-avatar">🛡️</div>
                 <div className="dossier-info">
-                  <div className="dossier-name">AGENT TYLER</div>
-                  <div className="dossier-role">CCDU CYBER INVESTIGATOR · BADGE #7741</div>
+                  <div className="dossier-name">DETECTIVE TYLER</div>
+                  <div className="dossier-role">CYBEROFFICE DEFENDER · BADGE #7741</div>
                   <div className="dossier-stats-row">
                     <span className="stat-pill">LEVEL {stats.level}</span>
                     <span className="stat-pill">XP: {stats.xp}</span>
@@ -423,12 +475,12 @@ export default function CyberDeck({
               </div>
 
               <div className="dossier-badges-section">
-                <div className="section-title">◈ DETECTIVE COMMENDATIONS</div>
+                <div className="section-title">◈ SOCIAL ENGINEERING COMMENDATIONS</div>
                 <div className="dossier-badge-grid">
                   <div className={`badge-item ${stats.badges.includes('rookieDone') ? 'unlocked' : 'locked'}`}>
-                    <div className="badge-icon">📥</div>
-                    <div className="badge-name">Rookie Shield</div>
-                    <div className="badge-desc">Cleared Rookie Inbox</div>
+                    <div className="badge-icon">✉️</div>
+                    <div className="badge-name">Inbox Guardian</div>
+                    <div className="badge-desc">Cleared Phishing & Smishing</div>
                   </div>
                   <div className={`badge-item ${stats.badges.includes('sharpEye') ? 'unlocked' : 'locked'}`}>
                     <div className="badge-icon">👁️</div>
@@ -436,14 +488,14 @@ export default function CyberDeck({
                     <div className="badge-desc">5 Correct Streak</div>
                   </div>
                   <div className={`badge-item ${stats.badges.includes('whaleHunter') ? 'unlocked' : 'locked'}`}>
-                    <div className="badge-icon">🎯</div>
-                    <div className="badge-name">Whale Hunter</div>
-                    <div className="badge-desc">Neutralized Spear Phishing</div>
+                    <div className="badge-icon">📞</div>
+                    <div className="badge-name">Voice Defender</div>
+                    <div className="badge-desc">Unmasked Vishing & Deepfakes</div>
                   </div>
                   <div className={`badge-item ${stats.badges.includes('citySaver') ? 'unlocked' : 'locked'}`}>
                     <div className="badge-icon">👑</div>
-                    <div className="badge-name">City Guardian</div>
-                    <div className="badge-desc">Defeated The Shoal</div>
+                    <div className="badge-name">Office Protector</div>
+                    <div className="badge-desc">Secured CyberOffice Fully</div>
                   </div>
                 </div>
               </div>
@@ -471,6 +523,15 @@ export default function CyberDeck({
             }}
           >
             📚 CYBERPEDIA
+          </button>
+          <button
+            className={`deck-nav-btn ${activeApp === 'music' ? 'active' : ''}`}
+            onClick={() => {
+              audio.click()
+              setActiveApp('music')
+            }}
+          >
+            🎵 MUSIC
           </button>
           <button
             className={`deck-nav-btn ${activeApp === 'forensics' ? 'active' : ''}`}

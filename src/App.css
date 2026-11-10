@@ -2221,6 +2221,288 @@ html, body, #root {
   50% { opacity: 0; }
 }
 
+/* ============================================================
+   HUD MUSIC DROPDOWN
+   ============================================================ */
+.hud-music-menu-wrap {
+  position: relative;
+}
+
+.hud-music-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 250px;
+  background: rgba(8, 14, 26, 0.98);
+  border: 1px solid var(--cyan);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 20px var(--cyan-glow);
+  backdrop-filter: blur(16px);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: fadeIn 0.2s ease;
+}
+
+.dropdown-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.track-option-btn {
+  background: rgba(14, 25, 42, 0.85);
+  border: 1px solid var(--panel-border);
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.track-option-btn:hover {
+  background: rgba(61, 246, 255, 0.15);
+  border-color: var(--cyan);
+  color: #fff;
+}
+
+.track-option-btn.active {
+  background: rgba(61, 246, 255, 0.2);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan-soft);
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: rgba(61, 246, 255, 0.15);
+  margin: 4px 0;
+}
+
+.track-option-btn.mute-opt {
+  color: var(--amber);
+  border-color: rgba(255, 184, 77, 0.3);
+}
+
+/* ============================================================
+   VISHING AUDIO PLAYER BOX
+   ============================================================ */
+.vishing-audio-player-box {
+  background: rgba(7, 13, 24, 0.96);
+  border: 1px solid var(--cyan);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 0 16px var(--cyan-soft);
+}
+
+.vishing-player-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.vishing-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--magenta);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--magenta);
+  animation: pulsePin 1.2s infinite;
+}
+
+.vishing-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 1px;
+}
+
+.vishing-time {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.vishing-waveform-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 52px;
+  background: rgba(4, 8, 16, 0.9);
+  border: 1px solid rgba(61, 246, 255, 0.15);
+  border-radius: 8px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+}
+
+.wave-col {
+  flex: 1;
+  background: var(--cyan);
+  border-radius: 2px;
+  min-height: 4px;
+  opacity: 0.75;
+  transition: height 0.15s ease;
+}
+
+.wave-col.animating {
+  animation: wavePulse 0.6s infinite alternate ease-in-out;
+}
+
+.vishing-controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-play-audio {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  color: #fff;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 12px;
+  box-shadow: 0 0 14px rgba(0, 198, 255, 0.4);
+}
+
+.vishing-acoustic-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--amber);
+  background: rgba(255, 184, 77, 0.12);
+  border: 1px solid rgba(255, 184, 77, 0.3);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Vishing Forensic Report */
+.vishing-forensic-report {
+  background: rgba(5, 10, 18, 0.95);
+  border: 1px solid rgba(61, 246, 255, 0.2);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.v-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+}
+
+.v-row:last-child { border-bottom: none; }
+.v-key { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+.v-val { color: #fff; }
+.v-val.highlight { color: var(--magenta); font-weight: 700; font-family: var(--font-mono); }
+
+/* USB Hardware Preview */
+.usb-hardware-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 184, 77, 0.08);
+  border: 1px solid var(--amber);
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+}
+
+.usb-icon-big { font-size: 36px; }
+.usb-label-found {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 1px;
+}
+
+.usb-sub-found {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Music App in Deck */
+.deck-music-app {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.music-app-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.music-app-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.music-tracks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.track-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(14, 25, 42, 0.85);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.track-card:hover {
+  background: rgba(61, 246, 255, 0.15);
+  border-color: var(--cyan);
+}
+
+.track-card.active {
+  border-color: var(--cyan);
+  background: rgba(61, 246, 255, 0.2);
+  box-shadow: 0 0 16px var(--cyan-soft);
+}
+
+.track-icon { font-size: 24px; }
+.t-name { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: #fff; }
+.t-tempo { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+.track-playing-pill {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--green);
+  color: #04120a;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+@keyframes wavePulse {
+  0% { transform: scaleY(0.4); opacity: 0.5; }
+  100% { transform: scaleY(1.3); opacity: 1; }
+}
+
 @keyframes scanBar {
   0% { transform: translateY(0); opacity: 0; }
   50% { opacity: 1; }
