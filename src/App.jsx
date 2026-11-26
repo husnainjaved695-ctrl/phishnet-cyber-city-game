@@ -1,6 +1,6 @@
 // CYBEROFFICE: Social Engineering Awareness Training Game
 // Visual Novel & Point-and-Click Detective Adventure
-// Comprehensive Curriculum Covering All Major Social Engineering Vectors
+// Features: Leaderboard, Rapid Response Speed Drill, Verifiable Certificate, Soundtracks, & Social Engineering Curriculum
 
 import { useEffect, useRef, useState } from 'react'
 import SceneBackground from './components/SceneBackground.jsx'
@@ -11,12 +11,17 @@ import EmailCard from './components/EmailCard.jsx'
 import HUD from './components/HUD.jsx'
 import CyberDeck from './components/CyberDeck.jsx'
 import ToastLayer from './components/ToastLayer.jsx'
+import LeaderboardModal from './components/LeaderboardModal.jsx'
+import TrainingDrillModal from './components/TrainingDrillModal.jsx'
+import CertificateModal from './components/CertificateModal.jsx'
 import { audio } from './game/audio.js'
 import { STORY_PANELS } from './data/story.js'
 import { CHAPTERS } from './data/chapters.js'
 import { ACHIEVEMENTS } from './data/achievements.js'
+import { getStoredPlayerName, setStoredPlayerName, savePlayerScore } from './data/leaderboard.js'
 
 const XP_PER_CORRECT = 25
+const STORAGE_GAME_STATE_KEY = 'cyberoffice_save_state_v1'
 
 const initialState = {
   screen: 'title', // title | story | map | chapterIntro | game | caseFailed | chapterComplete | finalResults
@@ -39,12 +44,52 @@ const initialState = {
 }
 
 export default function App() {
-  const [s, setS] = useState(initialState)
+  const [s, setS] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_GAME_STATE_KEY)
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        return {
+          ...initialState,
+          xp: parsed.xp || 0,
+          maxStreak: parsed.maxStreak || 0,
+          chapterUnlocked: parsed.chapterUnlocked || 0,
+          chaptersDone: parsed.chaptersDone || [],
+          achievements: parsed.achievements || []
+        }
+      }
+    } catch (e) {}
+    return initialState
+  })
+
+  const [playerName, setPlayerName] = useState(getStoredPlayerName)
+  const [isEditingName, setIsEditingName] = useState(false)
+  const [tempName, setTempName] = useState(playerName)
+
   const [deckOpen, setDeckOpen] = useState(false)
+  const [showLeaderboard, setShowLeaderboard] = useState(false)
+  const [showDrill, setShowDrill] = useState(false)
+  const [showCert, setShowCert] = useState(false)
   const [muted, setMuted] = useState(false)
   const [toasts, setToasts] = useState([])
   const [titleAnim, setTitleAnim] = useState(false)
   const audioUnlocked = useRef(false)
+
+  // Persist critical progress
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        STORAGE_GAME_STATE_KEY,
+        JSON.stringify({
+          xp: s.xp,
+          maxStreak: s.maxStreak,
+          chapterUnlocked: s.chapterUnlocked,
+          chaptersDone: s.chaptersDone,
+          achievements: s.achievements
+        })
+      )
+    } catch (e) {}
+  }, [s.xp, s.maxStreak, s.chapterUnlocked, s.chaptersDone, s.achievements])
 
   // Unlock Web Audio on first gesture and start cyber background music
   useEffect(() => {
@@ -58,11 +103,13 @@ export default function App() {
     return () => window.removeEventListener('pointerdown', unlock)
   }, [])
 
-  // Keyboard shortcut to toggle CyberDeck (P or D)
+  // Keyboard shortcut to toggle CyberDeck (P or D) or Leaderboard (L)
   useEffect(() => {
     const handleKey = (e) => {
       if (e.key === 'p' || e.key === 'P' || e.key === 'd' || e.key === 'D') {
         setDeckOpen((prev) => !prev)
+      } else if (e.key === 'l' || e.key === 'L') {
+        setShowLeaderboard((prev) => !prev)
       }
     }
     window.addEventListener('keydown', handleKey)
@@ -122,6 +169,28 @@ export default function App() {
     audio.click()
     const m = audio.toggleMute()
     setMuted(m)
+  }
+
+  function handleSavePlayerName() {
+    const trimmed = tempName.trim() || 'Agent Tyler'
+    setPlayerName(trimmed)
+    setStoredPlayerName(trimmed)
+    setIsEditingName(false)
+    pushToast('👤', `Callsign Updated: ${trimmed}`)
+  }
+
+  function handleAddDrillScore(addedXp) {
+    setS((p) => ({
+      ...p,
+      xp: p.xp + addedXp
+    }))
+    savePlayerScore({
+      name: playerName,
+      xp: s.xp + addedXp,
+      accuracy: s.totalSeen ? Math.round((s.totalCorrect / s.totalSeen) * 100) : 100,
+      streak: s.maxStreak,
+      badges: s.achievements
+    })
   }
 
   // --- Screen transitions ---
@@ -243,6 +312,16 @@ export default function App() {
       const chapterUnlocked = Math.max(p.chapterUnlocked, p.chapterIdx + 1)
       const isLast = ch.id === CHAPTERS.length - 1
 
+      // Save to Leaderboard
+      const calcAccuracy = p.totalSeen ? Math.round((p.totalCorrect / p.totalSeen) * 100) : 100
+      savePlayerScore({
+        name: playerName,
+        xp: p.xp,
+        accuracy: calcAccuracy,
+        streak: p.maxStreak,
+        badges: achievements
+      })
+
       return {
         ...p,
         chaptersDone,
@@ -266,7 +345,7 @@ export default function App() {
   const email = ch?.emails[s.emailIdx] || ch.emails[0]
   const storyPanel = STORY_PANELS[s.storyIdx]
 
-  // Determine active background location
+  // Active background scene
   let activeLocation = 'ccdu_hub'
   if (s.screen === 'title') activeLocation = 'ccdu_hub'
   else if (s.screen === 'story') activeLocation = 'ccdu_hub'
@@ -274,18 +353,24 @@ export default function App() {
   else if (s.screen === 'chapterIntro' || s.screen === 'game') activeLocation = ch.sectorBg || 'forensics_lab'
   else if (s.screen === 'caseFailed' || s.screen === 'chapterComplete' || s.screen === 'finalResults') activeLocation = 'forensics_lab'
 
+  const calcAccuracy = s.totalSeen ? Math.round((s.totalCorrect / s.totalSeen) * 100) : 100
+
   return (
     <div className="game-shell vn-adventure-root">
       <SceneBackground location={activeLocation} threatLevel={ch?.threat}>
         <ToastLayer toasts={toasts} />
 
-        {/* Global HUD available during game / map / cases */}
+        {/* Global HUD */}
         {s.screen !== 'title' && s.screen !== 'story' && (
           <HUD
             lives={s.lives}
             xp={s.xp}
             streak={s.streak}
+            playerName={playerName}
             onOpenDeck={() => setDeckOpen(true)}
+            onOpenLeaderboard={() => setShowLeaderboard(true)}
+            onOpenDrill={() => setShowDrill(true)}
+            onOpenCert={s.xp >= 300 ? () => setShowCert(true) : null}
             onToggleMute={toggleMute}
             isMuted={muted}
           />
@@ -296,26 +381,50 @@ export default function App() {
             ============================================================ */}
         {s.screen === 'title' && (
           <div className={`title-screen-vn ${titleAnim ? 'title-visible' : ''}`}>
-            {/* Left illustrated character showcase */}
+            {/* Left Character Spotlight */}
             <div className="title-character-spotlight">
               <CharacterPortrait character="echo" expression="proud" size={420} glow={true} />
             </div>
 
-            {/* Right main menu card */}
+            {/* Right Menu Card */}
             <div className="title-menu-card">
               <div className="title-eyebrow">◈ CYBEROFFICE // FINAL YEAR PROJECT ◈</div>
               <h1 className="title-logo-text">CYBEROFFICE</h1>
               <div className="title-tagline">SOCIAL ENGINEERING AWARENESS TRAINING GAME</div>
               <p className="title-description">
-                A point-and-click detective training game. Detect real-world social engineering attacks: phishing, vishing phone scams, USB drop baiting, executive pretexting, and tailgating before company assets are compromised.
+                A visual novel detective training game. Detect real-world social engineering attacks: phishing, vishing phone scams, USB drop baiting, executive pretexting, and tailgating before company assets are compromised.
               </p>
+
+              {/* Player Callsign Editor */}
+              <div className="player-callsign-bar">
+                <span className="cs-label">DETECTIVE CALLSIGN:</span>
+                {!isEditingName ? (
+                  <span className="cs-name-pill" onClick={() => setIsEditingName(true)} title="Click to Edit Callsign">
+                    👤 {playerName} <span className="edit-hint">✏️ Edit</span>
+                  </span>
+                ) : (
+                  <div className="cs-input-group">
+                    <input
+                      type="text"
+                      className="cs-input"
+                      value={tempName}
+                      maxLength={24}
+                      onChange={(e) => setTempName(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Enter' && handleSavePlayerName()}
+                      autoFocus
+                    />
+                    <button className="btn btn-sm btn-primary" onClick={handleSavePlayerName}>OK</button>
+                    <button className="btn btn-sm btn-secondary-vn" onClick={() => setIsEditingName(false)}>✕</button>
+                  </div>
+                )}
+              </div>
 
               <div className="title-features-strip">
                 <span className="feature-pill">✉️ Phishing & Smishing</span>
-                <span className="feature-pill">📞 Vishing & AI Voice Calls</span>
+                <span className="feature-pill">📞 Vishing & AI Voice</span>
                 <span className="feature-pill">💾 USB Drop Baiting</span>
                 <span className="feature-pill">🚪 Physical Tailgating</span>
-                <span className="feature-pill">🎵 Cyber Soundtrack</span>
+                <span className="feature-pill">🏆 Leaderboard</span>
               </div>
 
               <div className="title-cta-group">
@@ -328,22 +437,23 @@ export default function App() {
                 </button>
 
                 <div className="title-cta-subrow">
-                  <button className="btn btn-secondary-vn" onClick={() => setS((p) => ({ ...p, screen: 'map' }))}>
-                    🗺️ FACILITY RADAR
+                  <button className="btn btn-secondary-vn" onClick={() => setShowLeaderboard(true)}>
+                    🏆 LEADERBOARD
                   </button>
-                  <button className="btn btn-secondary-vn" onClick={() => setDeckOpen(true)}>
-                    📱 CYBERPEDIA
+                  <button className="btn btn-secondary-vn" onClick={() => setShowDrill(true)}>
+                    ⚡ SPEED DRILL (10s)
+                  </button>
+                  <button className="btn btn-secondary-vn" onClick={() => setS((p) => ({ ...p, screen: 'map' }))}>
+                    🗺️ RADAR
                   </button>
                   <button className="btn btn-secondary-vn" onClick={toggleMute}>
-                    {muted ? '🔇' : '🔊 MUSIC'}
+                    {muted ? '🔇' : '🔊'}
                   </button>
                 </div>
               </div>
 
               <div className="title-bottom-footer">
-                <span>CYBEROFFICE DEFENSE SIMULATION v4.2</span>
-                <span>•</span>
-                <span>ACADEMIC FYP</span>
+                <span>CYBEROFFICE v4.2 // ISO 27001 ACCREDITATION</span>
                 <span>•</span>
                 <span>PRESS 'P' FOR CYBERDECK</span>
               </div>
@@ -352,7 +462,7 @@ export default function App() {
         )}
 
         {/* ============================================================
-            2. CINEMATIC STORY PANELS (Visual Novel Mode)
+            2. CINEMATIC STORY PANELS
             ============================================================ */}
         {s.screen === 'story' && storyPanel && (
           <div className="story-vn-wrapper">
@@ -428,7 +538,6 @@ export default function App() {
             ============================================================ */}
         {s.screen === 'game' && ch && email && (
           <div className="investigation-screen-layout">
-            {/* Top Case Header Bar */}
             <div className="investigation-top-bar">
               <div className="inv-case-meta">
                 <span className="inv-case-chip">SECTOR {ch.id + 1}</span>
@@ -441,9 +550,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Investigation Grid */}
             <div className="investigation-stage-grid">
-              {/* Left Side: ECHO Assistant reaction portrait */}
+              {/* Left ECHO Assistant */}
               <div className="investigation-assistant-column">
                 <div className="assistant-card">
                   <CharacterPortrait
@@ -470,7 +578,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Center: The Case Intercept Card */}
+              {/* Center Case Intercept Card */}
               <div className="investigation-main-column">
                 <EmailCard
                   email={email}
@@ -486,7 +594,7 @@ export default function App() {
         )}
 
         {/* ============================================================
-            6. CASE FAILED (Breach Occurred)
+            6. CASE FAILED
             ============================================================ */}
         {s.screen === 'caseFailed' && (
           <div className="result-vn-modal danger-theme">
@@ -545,7 +653,7 @@ export default function App() {
                 text={
                   s.mistakesThisChapter === 0
                     ? "Flawless psychological deduction, Detective! You saw right through every manipulation tactic, lookalike domain, and spoofed call without a single lapse in judgment."
-                    : "Sector secured! A few close calls, but your overall vigilance held the line and prevented data exfiltration. The next sector is already signaling alerts."
+                    : "Sector secured! A few close calls, but your overall vigilance held the line and prevented data exfiltration. Score logged on the CCDU Leaderboard."
                 }
                 onContinue={goToMap}
                 continueLabel="DEPLOY TO NEXT SECTOR ▶"
@@ -571,6 +679,9 @@ export default function App() {
               </div>
 
               <div className="result-actions-row">
+                <button className="btn btn-secondary-vn" onClick={() => setShowLeaderboard(true)}>
+                  🏆 VIEW LEADERBOARD
+                </button>
                 <button className="btn btn-primary" onClick={goToMap}>
                   PROCEED TO NEXT SECTOR ▶
                 </button>
@@ -599,7 +710,7 @@ export default function App() {
                 rightChar="echo"
                 expression="pleased"
                 eyebrow="CYBEROFFICE COMMAND // FINAL EVALUATION"
-                text="Detective Tyler — outstanding performance. You proved that security is not just about firewalls and antivirus software; it is about human vigilance.\n\nYou unmasked digital phishing, decoded deepfake vishing calls, quarantined baiting USB drops, resisted executive pretexting, and defended our physical security doors against tailgaters.\n\nYou are now a certified Social Engineering Defense Specialist."
+                text={`Detective ${playerName} — outstanding performance. You proved that security is not just about firewalls and antivirus software; it is about human vigilance.\n\nYou unmasked digital phishing, decoded deepfake vishing calls, quarantined baiting USB drops, resisted executive pretexting, and defended our physical security doors against tailgaters.\n\nYour official Security Awareness Credential has been issued.`}
                 onContinue={restartGame}
                 continueLabel="START NEW TRAINING SIMULATION ↻"
               />
@@ -610,9 +721,7 @@ export default function App() {
                   <div className="stat-lbl">FINAL XP</div>
                 </div>
                 <div className="stat-summary-box">
-                  <div className="stat-val">
-                    {s.totalSeen ? Math.round((s.totalCorrect / s.totalSeen) * 100) : 100}%
-                  </div>
+                  <div className="stat-val">{calcAccuracy}%</div>
                   <div className="stat-lbl">ACCURACY</div>
                 </div>
                 <div className="stat-summary-box">
@@ -626,11 +735,14 @@ export default function App() {
               </div>
 
               <div className="result-actions-row">
-                <button className="btn btn-primary" onClick={restartGame}>
-                  ↻ RESTART SIMULATION
+                <button className="btn btn-primary" onClick={() => setShowCert(true)}>
+                  📜 VIEW OFFICIAL CERTIFICATE
                 </button>
-                <button className="btn btn-secondary-vn" onClick={() => setDeckOpen(true)}>
-                  🎖️ VIEW BADGE DOSSIER
+                <button className="btn btn-secondary-vn" onClick={() => setShowLeaderboard(true)}>
+                  🏆 LEADERBOARD RANKS
+                </button>
+                <button className="btn btn-secondary-vn" onClick={restartGame}>
+                  ↻ RESTART SIMULATION
                 </button>
               </div>
             </div>
@@ -657,6 +769,34 @@ export default function App() {
               enterChapter(s.chapterUnlocked)
             }
           }}
+          onOpenLeaderboard={() => setShowLeaderboard(true)}
+          onOpenDrill={() => setShowDrill(true)}
+          onOpenCert={() => setShowCert(true)}
+        />
+
+        {/* Gaming Leaderboard Modal */}
+        <LeaderboardModal
+          isOpen={showLeaderboard}
+          onClose={() => setShowLeaderboard(false)}
+          playerName={playerName}
+          currentScore={s.xp}
+        />
+
+        {/* Rapid Speed Drill Modal */}
+        <TrainingDrillModal
+          isOpen={showDrill}
+          onClose={() => setShowDrill(false)}
+          onAddScore={handleAddDrillScore}
+        />
+
+        {/* Official Certificate Modal */}
+        <CertificateModal
+          isOpen={showCert}
+          onClose={() => setShowCert(false)}
+          playerName={playerName}
+          xp={s.xp}
+          accuracy={calcAccuracy}
+          badges={s.achievements}
         />
       </SceneBackground>
     </div>

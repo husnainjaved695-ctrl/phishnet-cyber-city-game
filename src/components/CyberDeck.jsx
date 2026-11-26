@@ -90,7 +90,10 @@ export default function CyberDeck({
   onClose,
   stats = { xp: 0, level: 1, lives: 3, streak: 0, cleared: 0, badges: [] },
   onNavigateSector,
-  onOpenInbox
+  onOpenInbox,
+  onOpenLeaderboard,
+  onOpenDrill,
+  onOpenCert
 }) {
   const [activeApp, setActiveApp] = useState('home') // home | messages | cyberpedia | forensics | dossier | music
   const [activeChat, setActiveChat] = useState('echo')
@@ -233,7 +236,44 @@ export default function CyberDeck({
                 }}
               >
                 <div className="app-icon-glyph">🎵</div>
-                <div className="app-icon-label">Cyber Soundtrack</div>
+                <div className="app-icon-label">Soundtrack</div>
+              </div>
+
+              <div
+                className="deck-app-icon app-leaderboard"
+                onClick={() => {
+                  audio.click()
+                  onClose()
+                  if (onOpenLeaderboard) onOpenLeaderboard()
+                }}
+              >
+                <div className="app-icon-glyph">🏆</div>
+                <div className="app-icon-label">Leaderboard</div>
+              </div>
+
+              <div
+                className="deck-app-icon app-drill"
+                onClick={() => {
+                  audio.click()
+                  onClose()
+                  if (onOpenDrill) onOpenDrill()
+                }}
+              >
+                <div className="app-icon-glyph">⚡</div>
+                <div className="app-icon-label">Speed Drill</div>
+                <span className="app-badge-pill">10s</span>
+              </div>
+
+              <div
+                className="deck-app-icon app-cert"
+                onClick={() => {
+                  audio.click()
+                  onClose()
+                  if (onOpenCert) onOpenCert()
+                }}
+              >
+                <div className="app-icon-glyph">📜</div>
+                <div className="app-icon-label">Certificate</div>
               </div>
 
               <div
@@ -244,7 +284,7 @@ export default function CyberDeck({
                 }}
               >
                 <div className="app-icon-glyph">🎖️</div>
-                <div className="app-icon-label">Dossier & Badges</div>
+                <div className="app-icon-label">Dossier</div>
               </div>
             </div>
           )}

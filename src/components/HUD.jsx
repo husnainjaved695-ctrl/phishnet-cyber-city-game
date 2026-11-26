@@ -1,5 +1,6 @@
 // CYBEROFFICE Detective HUD
-// Includes Agent status, shields, XP progression, CyberDeck phone trigger, and Background Cyber Soundtrack controls
+// Includes Agent status, shields, XP progression, CyberDeck phone trigger,
+// Background Cyber Soundtrack controls, Leaderboard, and Speed Drill triggers
 
 import { useState } from 'react'
 import { audio } from '../game/audio.js'
@@ -8,7 +9,11 @@ export default function HUD({
   lives = 3,
   xp = 0,
   streak = 0,
+  playerName = 'Agent Tyler',
   onOpenDeck,
+  onOpenLeaderboard,
+  onOpenDrill,
+  onOpenCert,
   onToggleMute,
   isMuted = false
 }) {
@@ -16,12 +21,6 @@ export default function HUD({
   const [showMusicMenu, setShowMusicMenu] = useState(false)
   const xpPct = Math.min(100, (xp % 200) / 2)
   const level = Math.floor(xp / 200) + 1
-
-  const TRACK_NAMES = {
-    cyber_noir: 'Cyber-Noir (108 BPM)',
-    neon_pulse: 'Neon Pulse (122 BPM)',
-    matrix_lockdown: 'Matrix Lockdown (116 BPM)'
-  }
 
   function handleSwitchTrack(tKey) {
     audio.click()
@@ -36,7 +35,7 @@ export default function HUD({
       <div className="hud-left-group">
         <div className="hud-agent-tag">
           <span className="agent-rank-dot" />
-          <span className="agent-callsign">CYBEROFFICE AGENT</span>
+          <span className="agent-callsign">{playerName.toUpperCase()}</span>
           <span className="agent-badge-id">CCDU #7741</span>
         </div>
 
@@ -79,6 +78,44 @@ export default function HUD({
 
       {/* Right: Quick Action Controls + Cyber Soundtrack Menu */}
       <div className="hud-right-group">
+        {/* Leaderboard Trigger */}
+        <button
+          className="hud-quick-btn lb-btn"
+          onClick={() => {
+            audio.click()
+            if (onOpenLeaderboard) onOpenLeaderboard()
+          }}
+          title="View Agent Leaderboard"
+        >
+          🏆 <span className="btn-label-text">RANKS</span>
+        </button>
+
+        {/* Rapid Speed Drill Trigger */}
+        <button
+          className="hud-quick-btn drill-btn"
+          onClick={() => {
+            audio.click()
+            if (onOpenDrill) onOpenDrill()
+          }}
+          title="Launch Rapid Response Speed Drill"
+        >
+          ⚡ <span className="btn-label-text">DRILL</span>
+        </button>
+
+        {/* Certificate Credential Trigger */}
+        {onOpenCert && (
+          <button
+            className="hud-quick-btn cert-btn"
+            onClick={() => {
+              audio.click()
+              onOpenCert()
+            }}
+            title="View Security Awareness Certificate"
+          >
+            📜 <span className="btn-label-text">CERT</span>
+          </button>
+        )}
+
         {/* Cyber Music Controller */}
         <div className="hud-music-menu-wrap">
           <button

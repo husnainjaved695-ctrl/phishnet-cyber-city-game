@@ -14,9 +14,16 @@ export default function EmailCard({
 }) {
   const [activeTab, setActiveTab] = useState('intercept') // intercept | headers | links | forensic
   const [isPlayingAudio, setIsPlayingAudio] = useState(false)
+  const [showHint, setShowHint] = useState(false)
   const isPhishing = email.answer === 'phishing'
   const label = isPhishing ? 'MALICIOUS SOCIAL ENGINEERING' : 'SAFE / LEGITIMATE'
   const interceptType = email.type || 'email'
+
+  function handleToggleHint() {
+    audio.click()
+    audio.echoOnline()
+    setShowHint((prev) => !prev)
+  }
 
   function handlePlayVoiceDemo() {
     audio.click()
@@ -332,9 +339,29 @@ export default function EmailCard({
           </div>
         )}
 
+        {/* ================= ECHO TACTICAL CLUE BANNER ================= */}
+        {showHint && (
+          <div className="echo-tactical-clue-box">
+            <div className="clue-header">
+              <span className="clue-icon">🔵</span>
+              <span className="clue-title">ECHO // TACTICAL INVESTIGATION CLUE</span>
+            </div>
+            <div className="clue-text">
+              {email.flags && email.flags[0] ? `“Focus your attention on this key vector tell: ${email.flags[0]}”` : '“Check the cryptographic SPF headers and inspect if the domain matches authorized infrastructure.”'}
+            </div>
+          </div>
+        )}
+
         {/* ================= ACTION BUTTONS (BEFORE ANSWERING) ================= */}
         {!answered && (
           <div className="email-actions">
+            <button
+              className="btn btn-hint"
+              onClick={handleToggleHint}
+              title="Request AI Telemetry Clue from ECHO"
+            >
+              💡 {showHint ? 'HIDE CLUE' : 'REQUEST ECHO CLUE'}
+            </button>
             <button
               className="btn btn-safe"
               onClick={() => {
@@ -342,7 +369,7 @@ export default function EmailCard({
                 onAnswer('safe')
               }}
             >
-              ✅ VERIFY AS SAFE & LEGITIMATE
+              ✅ VERIFY SAFE
             </button>
             <button
               className="btn btn-danger"
@@ -351,7 +378,7 @@ export default function EmailCard({
                 onAnswer('phishing')
               }}
             >
-              🚨 FLAG AS SOCIAL ENGINEERING ATTACK
+              🚨 FLAG ATTACK
             </button>
           </div>
         )}
